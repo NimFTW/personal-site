@@ -1,46 +1,84 @@
-# Astro Starter Kit: Basics
+# Simon Jackson — Personal Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+A personal corner of the internet for technology, creativity, professional experience, and the things I'm building along the way.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+This repository powers Simon's personal website and doubles as a small **AI-assisted development lab**: a place to explore modern frontend design, automation, APIs, and practical experiments without putting the public site at risk.
 
-## 🚀 Project Structure
+## What's here
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Home** (`/`) — introduction, personal links, and a look at current interests and experiments.
+- **Experience & Skills** (`/experience`) — career highlights, technical expertise, and leadership experience.
+- **The lab** — an evolving area for experiments in web design, AI, and integrations.
+
+The site is responsive and built with accessibility, performance, and maintainability in mind.
+
+## Technology
+
+- [Astro](https://astro.build/) for the site and static pages
+- HTML and CSS, with JavaScript/TypeScript where useful
+- [GitHub](https://github.com/NimFTW/personal-site) for source control and pull requests
+- Cloudflare Pages for hosting and branch preview deployments
+
+The project favours a small dependency footprint and managed/serverless services over unnecessary infrastructure.
+
+## Project layout
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+.
+├── public/                 # Static assets, including favicon and portrait
+├── src/
+│   ├── layouts/
+│   │   └── Layout.astro    # Shared document structure and global styles
+│   └── pages/
+│       ├── index.astro     # Homepage
+│       └── experience.astro # Experience & Skills
+├── package.json
+└── README.md
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Astro automatically creates routes from files in `src/pages/`.
 
-## 🧞 Commands
+## Run locally
 
-All commands are run from the root of the project, from a terminal:
+**Requirements:** Node.js 22.12 or newer and npm.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```bash
+npm install
+npm run dev
+```
 
-## 👀 Want to learn more?
+Open the local address shown in your terminal (normally `http://localhost:4321`).
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the production site into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run astro -- --help` | Explore Astro CLI options |
+
+## How changes are made
+
+The public website should remain stable while new ideas are tested.
+
+1. Create a `feature/...` branch from the latest `main`.
+2. Make and test changes on the feature branch.
+3. Review the Cloudflare preview, including mobile and keyboard behaviour.
+4. Open a pull request into `main`; merge only after review.
+
+The `main` branch is the baseline for the published site. Experimental themes and integrations belong on their own branches.
+
+## On the roadmap
+
+- A light appearance and an accessible theme switcher
+- A playful retro-web appearance
+- Further experiments with AI-assisted coding, automation, and APIs
+
+These are planned explorations, not necessarily live features.
+
+## Notes
+
+Never commit passwords, API keys, or other secrets. Use the hosting platform's environment variables for server-side credentials. Keep new features accessible and respect visitors' reduced-motion preferences.
+
+---
+
+Built with curiosity, Astro, and a little help from AI.
