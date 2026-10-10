@@ -19,15 +19,17 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         try { saved = localStorage.getItem('site-theme'); } catch {}
         const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.dataset.theme = theme;
-        try { if (localStorage.getItem('site-retro') === 'on') document.documentElement.dataset.retro = 'on'; } catch {}
+        try { const mode = localStorage.getItem('site-lab-theme'); if (mode === 'ie') document.documentElement.dataset.ie = 'on'; else if (localStorage.getItem('site-retro') === 'on') document.documentElement.dataset.retro = 'on'; } catch {}
       })();
     </script>
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <div class="ie-browser" aria-hidden="true"><div class="ie-title">🌐 Microsoft Internet Explorer <span>▁ □ ×</span></div><div class="ie-menu">File　 Edit　 View　 Favorites　 Tools　 Help</div><div class="ie-toolbar">◀ Back　▶ Forward　↻ Refresh　⌂ Home　☆ Favorites</div><div class="ie-address">Address <span>http://www.sjackson.co.uk/</span> <strong>Go →</strong></div></div>
+    <div class="ie-page"><slot /></div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span aria-hidden="true" id="theme-icon">☀</span><span id="theme-label">Light mode</span></button>
     <button class="retro-exit" id="retro-exit" type="button" hidden aria-label="Turn Retro Mode off and restore your previous colour theme">↩ Return to modern</button>
+    <button class="ie-exit" id="ie-exit" type="button" hidden>✕ Close browser theme</button>
     <div class="retro-trail" id="retro-trail" aria-hidden="true"></div>
     <script is:inline>
       (() => {
@@ -37,24 +39,39 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         const media = matchMedia('(prefers-color-scheme: light)');
         const retroButton = document.getElementById('retro-toggle');
         const retroExit = document.getElementById('retro-exit');
+        const ieButton = document.getElementById('ie-toggle');
+        const ieExit = document.getElementById('ie-exit');
+        const setMode = (mode) => {
+          if (mode === 'retro') document.documentElement.dataset.retro = 'on';
+          else delete document.documentElement.dataset.retro;
+          if (mode === 'ie') document.documentElement.dataset.ie = 'on';
+          else delete document.documentElement.dataset.ie;
+          try {
+            localStorage.setItem('site-lab-theme', mode);
+            localStorage.setItem('site-retro', mode === 'retro' ? 'on' : 'off');
+          } catch {}
+          syncRetro();
+        };
         const trail = document.getElementById('retro-trail');
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const setRetro = (on) => {
-          if (on) document.documentElement.dataset.retro = 'on';
-          else delete document.documentElement.dataset.retro;
-          try { localStorage.setItem('site-retro', on ? 'on' : 'off'); } catch {}
-          syncRetro();
+          setMode(on ? 'retro' : 'modern');
         };
         const syncRetro = () => {
           const on = document.documentElement.dataset.retro === 'on';
+          const ie = document.documentElement.dataset.ie === 'on';
           if (retroButton) { retroButton.setAttribute('aria-pressed', String(on)); retroButton.textContent = on ? 'Turn retro off' : 'Enter retro mode'; }
-          button.hidden = on;
+          if (ieButton) { ieButton.setAttribute('aria-pressed', String(ie)); ieButton.textContent = ie ? 'Close IE browser' : 'Launch IE browser'; }
+          button.hidden = on || ie;
           retroExit.hidden = !on;
+          ieExit.hidden = !ie;
           if (!on && trail) trail.replaceChildren();
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#fff8c5' : (document.documentElement.dataset.theme === 'light' ? '#F8FAFC' : '#0B1120'));
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#fff8c5' : ie ? '#c0c0c0' : (document.documentElement.dataset.theme === 'light' ? '#F8FAFC' : '#0B1120'));
         };
         retroButton?.addEventListener('click', () => setRetro(document.documentElement.dataset.retro !== 'on'));
         retroExit.addEventListener('click', () => setRetro(false));
+        ieButton?.addEventListener('click', () => setMode(document.documentElement.dataset.ie === 'on' ? 'modern' : 'ie'));
+        ieExit.addEventListener('click', () => setMode('modern'));
         let lastTrail = 0;
         document.addEventListener('pointermove', (event) => {
           if (document.documentElement.dataset.retro !== 'on' || reducedMotion.matches || event.pointerType !== 'mouse' || !trail) return;
@@ -112,7 +129,24 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
   }
   :root[data-theme="dark"]{--panel-end:#182741;--portrait-end:#223b62;--brand-tile:rgba(255,255,255,.09)}
   .theme-toggle{position:fixed;right:20px;bottom:20px;z-index:100;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:12px 16px;border-radius:999px;box-shadow:0 6px 26px rgba(15,23,42,.16);font:600 13px var(--body);cursor:pointer}
-  .theme-toggle[hidden],.retro-exit[hidden]{display:none}
+  .theme-toggle[hidden],.retro-exit[hidden],.ie-exit[hidden]{display:none}
+  .ie-browser{display:none}
+  :root[data-ie="on"]{--bg:#fff;--surface:#f5f5f5;--accent:#0000cc;--accent-light:#0000cc;--text:#111;--muted:#333;--border:#808080;--panel-end:#e5e5e5;--portrait-end:#d9d9d9;--brand-tile:#fff;--body:Tahoma,Arial,sans-serif;--heading:Tahoma,Arial,sans-serif;color-scheme:light}
+  :root[data-ie="on"] body{background:#008080}
+  :root[data-ie="on"] .ie-browser{display:block;max-width:1280px;margin:16px auto 0;border:3px outset #fff;background:#c0c0c0;color:#111;font:13px Tahoma,Arial,sans-serif}
+  .ie-title{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:linear-gradient(90deg,#000080,#1084d0);color:white;font-weight:bold}
+  .ie-menu,.ie-toolbar,.ie-address{padding:8px 12px;border-bottom:1px solid #888}
+  .ie-toolbar{border-top:1px solid white}
+  .ie-address{display:flex;gap:12px;align-items:center}
+  .ie-address span{flex:1;min-width:0;background:white;border:2px inset #ddd;padding:5px;overflow:hidden;text-overflow:ellipsis}
+  .ie-address strong{padding:5px;background:#ddd;border:2px outset #fff}
+  :root[data-ie="on"] .ie-page{max-width:1280px;margin:0 auto 20px;border:3px outset #fff;border-top:0;background:white}
+  :root[data-ie="on"] .site-shell{background:white}
+  :root[data-ie="on"] .social-card,:root[data-ie="on"] .lab-panel{border-radius:0;border:2px outset #ddd;box-shadow:2px 2px #999}
+  :root[data-ie="on"] .button{border-radius:0}
+  .ie-exit{position:fixed;right:20px;bottom:20px;z-index:101;background:#c0c0c0;color:#111;border:3px outset #fff;padding:12px 16px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer;box-shadow:2px 2px #555}
+  .ie-exit:focus-visible{outline:3px solid navy;outline-offset:4px}
+  @media(max-width:480px){.ie-exit{right:12px;bottom:12px}.ie-toolbar{font-size:11px}.ie-browser{margin-top:0!important}}
   .retro-exit{position:fixed;right:20px;bottom:20px;z-index:101;background:#ffff99;color:#000080;border:3px outset #ddd;padding:12px 16px;font:700 14px 'Courier New',monospace;cursor:pointer;box-shadow:4px 4px 0 #000080}
   .retro-exit:hover{background:#fff}
   .retro-exit:focus-visible{outline:3px solid #000080;outline-offset:4px}
