@@ -1,4 +1,12 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-site",
+  "compatibility_date": "2026-10-10",
+  "assets": {
+    "directory": "./dist"
+  },
+  "previews": {}
+}
   "name": "personal-site",
   "compatibility_date": "2026-10-08",
   "assets": {
