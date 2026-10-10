@@ -36,7 +36,7 @@
     const answers = {
       about: {message: "Simon Jackson is a technology leader interested in AI, software development and creative experiments. This personal site is where he shares his professional background and explores what's next.",link:'/',label:'Explore the homepage'},
       experience: {message: "Simon has a background in enterprise IT, digital transformation, software quality assurance and cloud technologies. He leads teams across IT, web and AI development at Kintiga.",link:'/experience',label:'View experience & skills'},
-      history: {message: "Explore Simon's career journey, professional roles and experience on LinkedIn, or read the overview on this website's Experience & Skills page.",link:'https://www.linkedin.com/in/simonjacksontechnology/',label:'View Simon’s LinkedIn profile',extraLink:'/experience',extraLabel:'Experience & Skills on this site'},
+      history: {message: "Explore Simon's career journey, professional roles and experience on LinkedIn.",link:'https://www.linkedin.com/in/simonjacksontechnology/',label:'View Simon’s LinkedIn profile'},
       lab: {message: "The Experimental Lab explores AI-assisted development, automation and modern web technologies. It currently features nostalgic Retro 1998 and Internet Explorer themes alongside this AI-inspired workspace.",link:'/#lab',label:'Visit the Experimental Lab'},
       connect: {message: "You can connect with Simon on LinkedIn, Instagram, Twitch and eBay. The homepage has links to all his profiles.",link:'/#connect',label:'See social links'},
       fun: {message: "Beep boop. I've analysed 1,998 vintage websites, survived the dial-up modem and concluded that Simon has excellent taste in unnecessarily nostalgic interfaces. 🤖 For the record, I'm a scripted demo, not a real AI. My greatest skill is pretending to think very quickly.",link:'/#lab',label:'Explore the other themes'}
@@ -59,19 +59,31 @@
       const body = document.createElement('p');
       body.textContent = text;
       item.append(heading, body);
-      if (link) {
-        const a = document.createElement('a');
-        a.href = link.link;
-        if (a.href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        a.textContent = link.label + ' ↗';
-        item.append(a);
-        if (link.extraLink) {
-          const extra = document.createElement('a');
-          extra.href = link.extraLink;
-          extra.textContent = link.extraLabel + ' ↗';
-          extra.style.marginLeft = '16px';
-          item.append(extra);
+      if (type === 'assistant') {
+        const actions = document.createElement('div');
+        actions.className = 'ai-response-actions';
+        if (link?.link?.startsWith('https://www.linkedin.com/')) {
+          const linkedin = document.createElement('a');
+          linkedin.href = link.link;
+          linkedin.target = '_blank';
+          linkedin.rel = 'noopener noreferrer';
+          linkedin.textContent = 'View Simon’s LinkedIn profile ↗';
+          actions.append(linkedin);
         }
+        const again = document.createElement('button');
+        again.type = 'button';
+        again.textContent = 'Ask another question ↑';
+        again.addEventListener('click', () => {
+          document.querySelector('.ai-intro')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+        });
+        const exit = document.createElement('button');
+        exit.type = 'button';
+        exit.textContent = 'Return to original website ↗';
+        exit.addEventListener('click', () => {
+          document.querySelector('.ai-header-exit')?.click();
+        });
+        actions.append(again, exit);
+        item.append(actions);
       }
       conversation.append(item);
       item.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
@@ -85,7 +97,7 @@
     }
     document.querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.aiPrompt;
-      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',history:'Tell me about Simon’s job history',connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
+      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',history:"Tell me about Simon's career",connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
       ask(prompts[key],key);
     }));
     form.addEventListener('submit', event => {
@@ -127,7 +139,7 @@
   .ai-message.user{align-self:flex-end;background:#29413e;border-color:#41675f}
   .ai-message strong{font-size:12px;color:#8fe5cb}
   .ai-message p{font-size:14px;line-height:1.7;margin:10px 0;color:#e3eaf2}
-  .ai-message a{display:inline-block;margin-top:4px;color:#8fe5cb!important;text-decoration:underline!important;font-size:13px}
+  .ai-response-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:15px}\n  .ai-response-actions button{background:transparent;border:0;padding:4px 0;color:#8fe5cb;font:600 12px 'Inter',sans-serif;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}\n  .ai-response-actions button:hover{color:#c6ffeb}\n  .ai-response-actions button:focus-visible{outline:2px solid #8be6c8;outline-offset:3px}\n  .ai-message a{display:inline-block;margin-top:4px;color:#8fe5cb!important;text-decoration:underline!important;font-size:13px}
   .ai-composer{width:min(820px,calc(100% - 48px));margin:0 auto;padding:10px 0 80px}
   .ai-input-label{display:block;font-size:12px;color:#b8c7d7;margin-bottom:10px}
   .ai-input-row{display:flex;align-items:center;background:#222d3a;border:1px solid #455367;border-radius:16px;padding:8px}
