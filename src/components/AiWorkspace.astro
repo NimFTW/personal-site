@@ -1,0 +1,155 @@
+<section class="ai-workspace" aria-label="AI-inspired website explorer">
+  <aside class="ai-sidebar">
+    <div class="ai-brand">✳ <span>Simon's AI Lab</span></div><button type="button" class="ai-back" data-ai-exit>← Back to website</button>
+    <p class="ai-side-label">EXPLORE</p>
+    <button type="button" data-ai-prompt="about">✦ About Simon</button>
+    <button type="button" data-ai-prompt="experience">▦ Experience &amp; skills</button>
+    <button type="button" data-ai-prompt="lab">⌘ Experimental Lab</button>
+    <button type="button" data-ai-prompt="connect">↗ Connect</button>
+    <div class="ai-side-foot"><span class="ai-live-dot"></span> Interactive demo · No AI API</div>
+  </aside>
+  <div class="ai-main">
+    <header class="ai-header"><span>✳ AI Workspace <small>v1 · Interactive prototype</small></span><button type="button" class="ai-header-exit" data-ai-exit>← Return to original website</button></header>
+    <div class="ai-content">
+      <div class="ai-intro"><div class="ai-orb" aria-label="SJ-AI logo" role="img">SJ-AI</div><p class="ai-eyebrow">WELCOME TO THE FUTURE SIDE OF THE LAB</p><h1>What would you like to explore?</h1><p>Discover Simon's experience, interests and experiments through a conversational interface.</p></div>
+      <div class="ai-suggestions" aria-label="Suggested questions">
+        <button type="button" data-ai-prompt="about">Who is Simon? <span>↗</span></button>
+        <button type="button" data-ai-prompt="experience">What does Simon do? <span>↗</span></button>
+        <button type="button" data-ai-prompt="history">Tell me about Simon's career <span>↗</span></button>
+        <button type="button" data-ai-prompt="fun">Is this actually AI? <span>↗</span></button>
+      </div>
+      <div class="ai-conversation" id="ai-conversation" role="log" aria-live="polite" aria-label="Conversation"></div>
+    </div>
+    <form class="ai-composer" id="ai-form">
+      <label for="ai-input" class="ai-input-label">Ask about this website</label>
+      <div class="ai-input-row"><input id="ai-input" type="text" maxlength="180" autocomplete="off" placeholder="Ask about Simon, his experience or the lab…" /><button type="submit" aria-label="Send question">↑</button></div>
+      <p>Simulated conversation · Prewritten answers, no model or external service connected</p>
+    </form>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const conversation = document.getElementById('ai-conversation');
+    const input = document.getElementById('ai-input');
+    const form = document.getElementById('ai-form');
+    if (!conversation || !input || !form) return;
+    const answers = {
+      about: {message: "Simon Jackson is a UK-based technology professional with a passion for technology, its applied usage and continuous learning.\n\nHis interests span across traditional web technologies and user-driven experiences to modern cloud platforms, automation and artificial intelligence.\n\nHaving experienced the evolution of the internet over many years, Simon enjoys combining that experience with new approaches helping businesses build software. This website is both his personal space on the web and somewhere to experiment, learn and share what he's working on.\n\nOutside his professional interests, you'll find him travelling and exploring different parts of the globe, sharing Instagram photos and finding time for video games and cooking.",link:'/',label:'Explore the homepage'},
+      experience: {message: "Simon is Associate Director · Head of Technology at Kintiga, where he leads IT, support, web and AI development teams, helping the business scale internationally through secure cloud services and integrated technology.\n\nHe works in technology leadership, bringing together experience in enterprise IT, digital transformation, software quality assurance and cloud technologies.\n\nHis work involves leading teams, improving technology services and exploring how modern tools can make organisations more effective.\n\nHe's particularly interested in the practical applications of AI and automation, including how they can improve development workflows, reduce repetitive work and create new opportunities for teams.\n\nSimon works with business leaders, CEOs and a variety of key stakeholders to drive impactful business change.",link:'/experience',label:'View experience & skills'},
+      history: {message: "Simon's career has developed across different areas of technology, from hands-on technical experience through to leadership roles involving enterprise systems, software delivery and digital transformation.\n\nHe is currently Associate Director · Head of Technology at Kintiga, leading IT, support, web and AI development teams. Previously, he worked as a Technology Consultant at MAP Patient Access, held software quality assurance and UAT leadership responsibilities at Apple in California, and worked in business technology and key account management at Apple in the UK.\n\nThat combination of technical foundations and leadership experience gives him an appreciation of both how technology works and how people and organisations use it.\n\nHis professional journey continues to evolve alongside the technologies he works with, particularly cloud platforms, automation and AI.\n\nFor more detail about his career history, previous positions and professional experience, visit his LinkedIn profile.",link:'https://www.linkedin.com/in/simonjacksontechnology/',label:'View Simon’s LinkedIn profile'},
+      lab: {message: "The Experimental Lab explores AI-assisted development, automation and modern web technologies. It currently features nostalgic Retro 1998 and Internet Explorer themes alongside this AI-inspired workspace.",link:'/#lab',label:'Visit the Experimental Lab'},
+      connect: {message: "You can connect with Simon on LinkedIn, Instagram, Twitch and eBay. The homepage has links to all his profiles.",link:'/#connect',label:'See social links'},
+      fun: {message: "Beep boop. I've analysed 1,998 vintage websites, survived the dial-up modem and concluded that Simon has excellent taste in unnecessarily nostalgic interfaces. 🤖 For the record, I'm a scripted demo, not a real AI. My greatest skill is pretending to think very quickly.",link:'/#lab',label:'Explore the other themes'}
+    };
+    function classify(value) {
+      const q = value.toLowerCase();
+      if (/real ai|actually ai|robot|beep|joke|funny|human|sentient/.test(q)) return 'fun';
+      if (/history|previous roles|past jobs|career journey|where.*worked/.test(q)) return 'history';
+      if (/experience|skill|career|work|job|kintiga|professional/.test(q)) return 'experience';
+      if (/lab|experiment|retro|theme|website|astro|build|ai/.test(q)) return 'lab';
+      if (/connect|contact|linkedin|instagram|twitch|ebay|email|social/.test(q)) return 'connect';
+      if (/simon|who|about|background|hello|hi/.test(q)) return 'about';
+      return null;
+    }
+    function bubble(text, type, link) {
+      const item = document.createElement('div');
+      item.className = 'ai-message ' + type;
+      const heading = document.createElement('strong');
+      heading.textContent = type === 'user' ? 'You' : '✳ Simon’s AI Lab';
+      const body = document.createElement('p');
+      body.textContent = text;
+      body.style.whiteSpace = 'pre-line';
+      item.append(heading, body);
+      if (type === 'assistant') {
+        const actions = document.createElement('div');
+        actions.className = 'ai-response-actions';
+        if (link?.link?.startsWith('https://www.linkedin.com/')) {
+          const linkedin = document.createElement('a');
+          linkedin.href = link.link;
+          linkedin.target = '_blank';
+          linkedin.rel = 'noopener noreferrer';
+          linkedin.textContent = 'View Simon’s LinkedIn profile ↗';
+          actions.append(linkedin);
+        }
+        const again = document.createElement('button');
+        again.type = 'button';
+        again.textContent = 'Ask another question ↑';
+        again.addEventListener('click', () => {
+          document.querySelector('.ai-intro')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+        });
+        const exit = document.createElement('button');
+        exit.type = 'button';
+        exit.textContent = 'Return to original website ↗';
+        exit.addEventListener('click', () => {
+          document.querySelector('.ai-header-exit')?.click();
+        });
+        actions.append(again, exit);
+        item.append(actions);
+      }
+      conversation.append(item);
+      item.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
+    }
+    function ask(question, key) {
+      bubble(question,'user');
+      const result = answers[key || classify(question)];
+      if (result) bubble(result.message,'assistant',result);
+      else bubble("I'm a simulated AI interface, so I can currently help with Simon's background, experience, Experimental Lab and social links. Try one of the suggested questions.",'assistant');
+      input.value = '';
+    }
+    document.querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.aiPrompt;
+      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',history:"Tell me about Simon's career",connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
+      ask(prompts[key],key);
+    }));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (question) ask(question);
+    });
+  })();
+</script>
+<style is:global>
+  .ai-workspace{min-height:100vh;background:#10141c;color:#e9edf3;font-family:'Inter',system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr)}
+  .ai-sidebar{background:#171d27;border-right:1px solid #2b3442;padding:28px 18px;display:flex;flex-direction:column;gap:8px}
+  .ai-brand{display:flex;align-items:center;gap:12px;color:#eaf9f3!important;font-size:17px;font-weight:700;text-decoration:none!important;margin:4px 8px 36px}
+  .ai-brand:first-letter{color:#61e0bb}
+  .ai-sidebar .ai-back{background:#283c39;border:1px solid #4b7669;color:#b6f2dc;margin:0 4px 24px;text-align:center;font-weight:700}
+  .ai-sidebar .ai-back:hover{background:#35554c}
+  .ai-side-label{font-size:10px;letter-spacing:.18em;color:#94a3b8;margin:0 10px 10px}
+  .ai-sidebar button{background:transparent;border:0;color:#cbd5e1;padding:14px 12px;text-align:left;font:500 13px 'Inter',sans-serif;border-radius:10px;cursor:pointer}
+  .ai-sidebar button:hover,.ai-sidebar button:focus-visible{background:#273344;color:white}
+  .ai-side-foot{margin-top:auto;font-size:11px;color:#9ca9b9;padding:20px 10px;line-height:1.7}
+  .ai-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#61e0bb;margin-right:7px}
+  .ai-main{min-width:0;min-height:100vh;display:flex;flex-direction:column}
+  .ai-header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #27303c;padding:22px 32px;font-size:14px;font-weight:700}
+  .ai-header small{font-size:11px;color:#8e9eaf;font-weight:400;margin-left:8px}
+  .ai-header-exit{font:600 12px 'Inter',sans-serif;background:#263b36;border:1px solid #507e70;border-radius:999px;color:#a8e9d3;padding:10px 15px;cursor:pointer;white-space:normal;text-align:center}
+  .ai-header-exit:hover{background:#355b50}
+  .ai-content{width:min(820px,calc(100% - 48px));margin:0 auto;flex:1;padding:60px 0 24px}
+  .ai-intro{text-align:center;margin-bottom:36px}
+  .ai-orb{display:grid;place-items:center;width:104px;height:104px;border:1.5px solid #32dbad;border-radius:27px;margin:0 auto 28px;background:linear-gradient(145deg,#153640,#126252);box-shadow:0 0 48px #19dba82e,0 12px 32px #0005;color:#8bffda;font:700 29px/1 Arial,Helvetica,sans-serif;letter-spacing:-1.6px;text-shadow:0 0 15px #3affba70}
+  .ai-eyebrow{font-size:10px;color:#77d8bb;letter-spacing:.19em;font-weight:700}
+  .ai-intro h1{font-size:clamp(28px,4vw,43px);line-height:1.2;letter-spacing:-.04em;margin:12px 0 16px;color:#f2f5f9}
+  .ai-intro>p:last-child{color:#a7b3c3;line-height:1.7;font-size:14px}
+  .ai-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+  .ai-suggestions button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid #344151;border-radius:14px;background:#1a2330;color:#e4ebf3;padding:19px;font:500 13px 'Inter',sans-serif;cursor:pointer}
+  .ai-suggestions button:hover,.ai-suggestions button:focus-visible{border-color:#61e0bb;background:#22313b}
+  .ai-suggestions span{color:#7ce0c1}
+  .ai-conversation{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+  .ai-message{max-width:90%;border-radius:16px;padding:17px 20px;background:#1d2734;border:1px solid #324051}
+  .ai-message.user{align-self:flex-end;background:#29413e;border-color:#41675f}
+  .ai-message strong{font-size:12px;color:#8fe5cb}
+  .ai-message p{font-size:14px;line-height:1.7;margin:10px 0;color:#e3eaf2}
+  .ai-response-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:15px}\n  .ai-response-actions button{background:transparent;border:0;padding:4px 0;color:#8fe5cb;font:600 12px 'Inter',sans-serif;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}\n  .ai-response-actions button:hover{color:#c6ffeb}\n  .ai-response-actions button:focus-visible{outline:2px solid #8be6c8;outline-offset:3px}\n  .ai-message a{display:inline-block;margin-top:4px;color:#8fe5cb!important;text-decoration:underline!important;font-size:13px}
+  .ai-composer{width:min(820px,calc(100% - 48px));margin:0 auto;padding:10px 0 80px}
+  .ai-input-label{display:block;font-size:12px;color:#b8c7d7;margin-bottom:10px}
+  .ai-input-row{display:flex;align-items:center;background:#222d3a;border:1px solid #455367;border-radius:16px;padding:8px}
+  .ai-input-row:focus-within{border-color:#78ddbf}
+  .ai-input-row input{flex:1;min-width:0;border:0;background:transparent;color:white;outline:none;font:14px 'Inter',sans-serif;padding:12px}
+  .ai-input-row input::placeholder{color:#a5b2c0}
+  .ai-input-row button{width:38px;height:38px;border:0;border-radius:11px;background:#8be6c8;color:#102b2b;font-size:22px;cursor:pointer}
+  .ai-composer>p{text-align:center;color:#98a8ba;font-size:11px;line-height:1.5;margin:12px 0}
+  .ai-workspace button:focus-visible,.ai-workspace a:focus-visible{outline:2px solid #8be6c8;outline-offset:3px}
+  @media(max-width:700px){.ai-workspace{grid-template-columns:1fr}.ai-sidebar{border-right:0;border-bottom:1px solid #2b3442;padding:15px;gap:5px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}.ai-brand{margin:0 12px 0 0;font-size:14px}.ai-side-label,.ai-side-foot{display:none}.ai-sidebar button{padding:9px;font-size:11px}.ai-header{padding:18px;font-size:12px}.ai-header small{display:none}.ai-content{padding-top:35px}.ai-composer{padding-bottom:85px}}
+  @media(max-width:420px){.ai-suggestions{grid-template-columns:1fr}.ai-sidebar button{flex:1 1 40%}.ai-brand{flex-basis:100%;margin-bottom:8px}.ai-content{width:calc(100% - 32px)}.ai-composer{width:calc(100% - 32px)}}
+</style>

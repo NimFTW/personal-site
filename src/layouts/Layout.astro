@@ -1,6 +1,7 @@
 ---
 interface Props { title?: string; description?: string }
 const { title = 'Simon Jackson', description = 'Personal website of Simon Jackson.' } = Astro.props;
+import AiWorkspace from '../components/AiWorkspace.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -19,7 +20,7 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         try { saved = localStorage.getItem('site-theme'); } catch {}
         const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.dataset.theme = theme;
-        try { const mode = localStorage.getItem('site-lab-theme'); if (mode === 'ie') document.documentElement.dataset.ie = 'on'; else if (localStorage.getItem('site-retro') === 'on') document.documentElement.dataset.retro = 'on'; } catch {}
+        try { const mode = localStorage.getItem('site-lab-theme'); if (mode === 'ai') document.documentElement.dataset.ai = 'on'; else if (mode === 'ie') document.documentElement.dataset.ie = 'on'; else if (localStorage.getItem('site-retro') === 'on') document.documentElement.dataset.retro = 'on'; } catch {}
       })();
     </script>
     <title>{title}</title>
@@ -42,8 +43,10 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
       <div class="ie-status" id="ie-status" role="status" aria-live="polite">Done</div>
     </div>
     <div class="ie-page"><slot /></div>
+    <AiWorkspace />
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme"><span aria-hidden="true" id="theme-icon">☀</span><span id="theme-label">Light mode</span></button>
     <button class="retro-exit" id="retro-exit" type="button" hidden aria-label="Turn Retro Mode off and restore your previous colour theme">↩ Return to modern</button>
+    <button class="ai-exit" id="ai-exit" type="button" hidden>✕ Exit AI workspace</button>
     <button class="ie-exit" id="ie-exit" type="button" hidden>✕ Close browser theme</button>
     <div class="retro-trail" id="retro-trail" aria-hidden="true"></div>
     <script is:inline>
@@ -56,11 +59,15 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         const retroExit = document.getElementById('retro-exit');
         const ieButton = document.getElementById('ie-toggle');
         const ieExit = document.getElementById('ie-exit');
+        const aiButton = document.getElementById('ai-toggle');
+        const aiExit = document.getElementById('ai-exit');
         const setMode = (mode) => {
           if (mode === 'retro') document.documentElement.dataset.retro = 'on';
           else delete document.documentElement.dataset.retro;
           if (mode === 'ie') document.documentElement.dataset.ie = 'on';
           else delete document.documentElement.dataset.ie;
+          if (mode === 'ai') document.documentElement.dataset.ai = 'on';
+          else delete document.documentElement.dataset.ai;
           try {
             localStorage.setItem('site-lab-theme', mode);
             localStorage.setItem('site-retro', mode === 'retro' ? 'on' : 'off');
@@ -76,18 +83,24 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         const syncRetro = () => {
           const on = document.documentElement.dataset.retro === 'on';
           const ie = document.documentElement.dataset.ie === 'on';
+          const ai = document.documentElement.dataset.ai === 'on';
           if (retroButton) { retroButton.setAttribute('aria-pressed', String(on)); retroButton.textContent = on ? 'Turn retro off' : 'Enter retro mode'; }
           if (ieButton) { ieButton.setAttribute('aria-pressed', String(ie)); ieButton.textContent = ie ? 'Close IE browser' : 'Launch IE browser'; }
-          button.hidden = on || ie;
+          if (aiButton) { aiButton.setAttribute('aria-pressed', String(ai)); aiButton.textContent = ai ? 'Close AI workspace' : 'Launch AI workspace'; }
+          button.hidden = on || ie || ai;
           retroExit.hidden = !on;
           ieExit.hidden = !ie;
+          aiExit.hidden = !ai;
           if (!on && trail) trail.replaceChildren();
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#fff8c5' : ie ? '#c0c0c0' : (document.documentElement.dataset.theme === 'light' ? '#F8FAFC' : '#0B1120'));
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#fff8c5' : ie ? '#c0c0c0' : ai ? '#10141c' : (document.documentElement.dataset.theme === 'light' ? '#F8FAFC' : '#0B1120'));
         };
         retroButton?.addEventListener('click', () => setRetro(document.documentElement.dataset.retro !== 'on'));
         retroExit.addEventListener('click', () => setRetro(false));
         ieButton?.addEventListener('click', () => setMode(document.documentElement.dataset.ie === 'on' ? 'modern' : 'ie'));
         ieExit.addEventListener('click', () => setMode('modern'));
+        aiButton?.addEventListener('click', () => setMode(document.documentElement.dataset.ai === 'on' ? 'modern' : 'ai'));
+        aiExit.addEventListener('click', () => setMode('modern'));
+        document.querySelectorAll('[data-ai-exit]').forEach(control => control.addEventListener('click', () => { setMode('modern'); window.scrollTo({top:0,behavior:'instant'}); }));
         const address = document.getElementById('ie-address-value');
         const status = document.getElementById('ie-status');
         if (address) address.textContent = window.location.href;
@@ -176,7 +189,13 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
   }
   :root[data-theme="dark"]{--panel-end:#182741;--portrait-end:#223b62;--brand-tile:rgba(255,255,255,.09)}
   .theme-toggle{position:fixed;right:20px;bottom:20px;z-index:100;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:12px 16px;border-radius:999px;box-shadow:0 6px 26px rgba(15,23,42,.16);font:600 13px var(--body);cursor:pointer}
-  .theme-toggle[hidden],.retro-exit[hidden],.ie-exit[hidden]{display:none}
+  .theme-toggle[hidden],.retro-exit[hidden],.ie-exit[hidden],.ai-exit[hidden]{display:none}
+  .ai-exit{position:fixed;right:20px;bottom:20px;z-index:201;background:#e8ecf1;color:#141821;border:1px solid #c8d0db;border-radius:999px;padding:12px 17px;font:600 13px 'Inter',sans-serif;box-shadow:0 8px 25px #0005;cursor:pointer}
+  .ai-exit:focus-visible{outline:3px solid #61e0bb;outline-offset:3px}
+  :root[data-ai="on"] .ie-page,:root[data-ai="on"] .ie-browser{display:none}
+  :root:not([data-ai="on"]) .ai-workspace{display:none}
+  :root[data-ai="on"] body{background:#10141c}
+  @media(max-width:480px){.ai-exit{right:12px;bottom:12px}}
   .ie-browser{display:none}
   :root[data-ie="on"]{--bg:#fff;--surface:#f5f5f5;--accent:#0000cc;--accent-light:#0000cc;--text:#111;--muted:#333;--border:#808080;--panel-end:#e5e5e5;--portrait-end:#d9d9d9;--brand-tile:#fff;--body:Tahoma,Arial,sans-serif;--heading:Tahoma,Arial,sans-serif;color-scheme:light}
   :root[data-ie="on"] body{background:#008080}
