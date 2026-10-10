@@ -100,6 +100,7 @@ import AiWorkspace from '../components/AiWorkspace.astro';
         ieExit.addEventListener('click', () => setMode('modern'));
         aiButton?.addEventListener('click', () => setMode(document.documentElement.dataset.ai === 'on' ? 'modern' : 'ai'));
         aiExit.addEventListener('click', () => setMode('modern'));
+        document.querySelectorAll('[data-ai-exit]').forEach(control => control.addEventListener('click', () => { setMode('modern'); window.scrollTo({top:0,behavior:'instant'}); }));
         const address = document.getElementById('ie-address-value');
         const status = document.getElementById('ie-status');
         if (address) address.textContent = window.location.href;
