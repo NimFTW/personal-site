@@ -16,8 +16,9 @@ This is an experimental visual direction, not a final identity.
 
 ## Type
 
-- Headings: Space Grotesk, weights 500–700.
+- Headings: Inter, weights 600–700.
 - Body: Inter, weights 400–700.
+- One family throughout, with less condensed hero letter spacing.
 - Initial prototype loads Google Fonts; self-hosting is a later privacy/performance improvement.
 
 ## Design principles
