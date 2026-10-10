@@ -12,13 +12,13 @@ const socialLinks = [
   <div class="site-shell">
     <header class="nav wrap">
       <a class="wordmark" href="/" aria-label="Simon Jackson home"><span class="brand-mark">S<span>J</span></span><span>SIMON JACKSON<span class="accent">.</span></span></a>
-      <a class="nav-cta" href="#connect">Let's connect <span aria-hidden="true">↗</span></a>
+      <nav class="nav-actions" aria-label="Contact links"><a class="nav-cta" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="nav-cta" href="mailto:simon@sjackson.co.uk">Email <span aria-hidden="true">↗</span></a></nav>
     </header>
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> A PERSONAL SPACE ON THE INTERNET</p>
-          <h1 id="hero-title">Hi, I'm <span class="accent">Simon.</span><br /><span class="name-line">Jackson.</span></h1>
+          <p class="eyebrow"><span class="dot"></span> A PROFESSIONAL SPACE ON THE INTERNET</p>
+          <h1 id="hero-title">Hi, I'm <span class="accent">Simon.</span></h1>
           <p class="lead">Technology, creativity and a curiosity for what's next.</p>
           <p class="intro">Welcome to my corner of the internet. I'm exploring AI, building things for the web, and sharing the projects and interests that keep me curious.</p>
           <div class="actions">
@@ -28,7 +28,7 @@ const socialLinks = [
         </div>
         <div class="hero-art" aria-label="Stylised SJ monogram; portrait to be added in a later iteration">
           <div class="portrait-frame"><div class="portrait-placeholder" aria-hidden="true">SJ</div></div>
-          <span class="art-caption">PERSONAL / DIGITAL / CURIOUS</span>
+          <span class="art-caption">PROFESSIONAL / DIGITAL / CURIOUS</span>
         </div>
       </section>
       <section class="connect wrap" id="connect" aria-labelledby="connect-title">
@@ -60,7 +60,7 @@ const socialLinks = [
   .wordmark{display:inline-flex;align-items:center;gap:13px;font-family:var(--heading);font-weight:700;letter-spacing:-.04em;font-size:15px}
   .brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);border-radius:10px;color:var(--text);font-size:17px;letter-spacing:-.08em}
   .brand-mark span{color:var(--accent)}
-  .nav-cta{font-size:14px;color:var(--muted)}.nav-cta:hover,.text-link:hover{color:var(--text)}
+  .nav-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nav-cta{font-size:14px;color:var(--muted)}.nav-cta:hover,.text-link:hover{color:var(--text)}
   .nav-cta span{margin-left:8px;color:var(--accent)}
   .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding-block:88px 110px}
   .hero-copy{position:relative;z-index:1}.eyebrow,.section-kicker,.label{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
