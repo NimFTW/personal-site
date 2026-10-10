@@ -19,6 +19,7 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         try { saved = localStorage.getItem('site-theme'); } catch {}
         const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         document.documentElement.dataset.theme = theme;
+        try { if (localStorage.getItem('site-retro') === 'on') document.documentElement.dataset.retro = 'on'; } catch {}
       })();
     </script>
     <title>{title}</title>
@@ -32,6 +33,19 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
         const icon = document.getElementById('theme-icon');
         const label = document.getElementById('theme-label');
         const media = matchMedia('(prefers-color-scheme: light)');
+        const retroButton = document.getElementById('retro-toggle');
+        const syncRetro = () => {
+          const on = document.documentElement.dataset.retro === 'on';
+          if (retroButton) { retroButton.setAttribute('aria-pressed', String(on)); retroButton.textContent = on ? 'Turn retro off' : 'Enter retro mode'; }
+          button.hidden = on;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#fff8c5' : (document.documentElement.dataset.theme === 'light' ? '#F8FAFC' : '#0B1120'));
+        };
+        retroButton?.addEventListener('click', () => {
+          const on = document.documentElement.dataset.retro !== 'on';
+          if (on) document.documentElement.dataset.retro = 'on'; else delete document.documentElement.dataset.retro;
+          try { localStorage.setItem('site-retro', on ? 'on' : 'off'); } catch {}
+          syncRetro();
+        });
         const update = () => {
           const light = document.documentElement.dataset.theme === 'light';
           button.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
@@ -55,6 +69,7 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
           }
         });
         update();
+        syncRetro();
       })();
     </script>
   </body>
@@ -75,6 +90,15 @@ const { title = 'Simon Jackson', description = 'Personal website of Simon Jackso
   }
   :root[data-theme="dark"]{--panel-end:#182741;--portrait-end:#223b62;--brand-tile:rgba(255,255,255,.09)}
   .theme-toggle{position:fixed;right:20px;bottom:20px;z-index:100;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:12px 16px;border-radius:999px;box-shadow:0 6px 26px rgba(15,23,42,.16);font:600 13px var(--body);cursor:pointer}
+  .theme-toggle[hidden]{display:none}
+  :root[data-retro="on"]{--bg:#fff8c5;--surface:#fff;--accent:#0000cc;--accent-light:#0000cc;--text:#161616;--muted:#333;--border:#000080;--panel-end:#ffeb88;--portrait-end:#f4db73;--brand-tile:#fff;color-scheme:light;font-family:'Courier New',monospace;--body:'Courier New',monospace;--heading:'Courier New',monospace}
+  :root[data-retro="on"] body{background:#fff8c5;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(0,0,128,.045) 28px)}
+  :root[data-retro="on"] a:not(.button):not(.social-card){text-decoration:underline;text-decoration-thickness:1px}
+  :root[data-retro="on"] .site-shell{background:transparent;border-top:10px ridge #ffcf00}
+  :root[data-retro="on"] .hero,:root[data-retro="on"] .intro{min-height:auto}
+  :root[data-retro="on"] .portrait-frame,:root[data-retro="on"] .social-card,:root[data-retro="on"] .lab-panel,:root[data-retro="on"] .skill,:root[data-retro="on"] .more{border-radius:0;box-shadow:5px 5px 0 #000080;border:2px solid #000080}
+  :root[data-retro="on"] .button,:root[data-retro="on"] .more a{border-radius:0;background:#0000cc;color:white;border:2px outset #eee}
+  :root[data-retro="on"] .lab-symbol{color:#cc0088}
   .theme-toggle:hover{border-color:var(--accent)}
   .theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .theme-toggle span:first-child{font-size:18px;line-height:1}
