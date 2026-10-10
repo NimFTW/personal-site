@@ -11,7 +11,7 @@ const socialLinks = [
 <Layout title="Simon Jackson | Personal site" description="Simon Jackson's corner of the internet: technology, creativity, projects and connections.">
   <div class="site-shell">
     <header class="nav wrap">
-      <a class="wordmark" href="/" aria-label="Simon Jackson home"><span class="brand-mark">S<span>J</span></span><span>SIMON JACKSON<span class="accent">.</span></span></a>
+      <a class="brand" href="/" aria-label="Simon Jackson home">SJ <span>Simon Jackson</span></a>
       <nav class="nav-actions" aria-label="Main navigation"><a class="nav-cta" href="/experience">Experience &amp; Skills</a><a class="nav-cta" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="nav-cta" href="mailto:simon@sjackson.co.uk">Email <span aria-hidden="true">↗</span></a></nav>
     </header>
     <main>
@@ -65,9 +65,9 @@ const socialLinks = [
   .site-shell{overflow:hidden;position:relative;background:radial-gradient(ellipse 50% 32% at 88% 12%,rgba(59,130,246,.12),transparent 80%),var(--bg);min-height:100vh}
   .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
   .nav{display:flex;justify-content:space-between;align-items:center;padding-block:32px;gap:16px}
-  .wordmark{display:inline-flex;align-items:center;gap:13px;font-family:var(--heading);font-weight:700;letter-spacing:-.04em;font-size:15px}
-  .brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);border-radius:10px;color:var(--text);font-size:17px;letter-spacing:-.08em}
-  .brand-mark span{color:var(--accent)}
+  .brand{font-weight:700;color:var(--accent-light)}.brand span{color:var(--text);margin-left:12px}
+  
+  
   .nav-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nav-cta{font-size:14px;color:var(--muted)}.nav-cta:hover,.text-link:hover{color:var(--text)}
   .nav-cta span{margin-left:8px;color:var(--accent)}
   .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding-block:88px 110px}
