@@ -8,7 +8,7 @@ This repository powers Simon's personal website and doubles as a small **AI-assi
 
 - **Home** (`/`) — introduction, personal links, and a look at current interests and experiments.
 - **Experience & Skills** (`/experience`) — career highlights, technical expertise, and leadership experience.
-- **The lab** — an evolving area for experiments in web design, AI, and integrations.
+- **The Experimental Lab** (`/#lab`) — three optional interactive themes exploring the evolution of web interfaces.
 
 The site is responsive and built with accessibility, performance, and maintainability in mind.
 
@@ -17,9 +17,25 @@ The site is responsive and built with accessibility, performance, and maintainab
 - [Astro](https://astro.build/) for the site and static pages
 - HTML and CSS, with JavaScript/TypeScript where useful
 - [GitHub](https://github.com/NimFTW/personal-site) for source control and pull requests
-- Cloudflare Pages for hosting and branch preview deployments
+- Cloudflare for hosting and branch preview deployments
 
 The project favours a small dependency footprint and managed/serverless services over unnecessary infrastructure.
+
+## Experimental Lab themes
+
+The normal website remains the default experience. Visitors can opt into a theme from the homepage's Experimental Lab section, and return to the original website at any time.
+
+| Theme | Experience |
+| --- | --- |
+| **Retro Mode · 1998 Edition** | Nostalgic early-web styling and playful details |
+| **Internet Explorer · Browser Theme** | Simulated classic browser chrome, menus and navigation |
+| **AI Workspace · Future Edition** | Dark, mint-green conversational interface with a favicon-inspired **SJ-AI** hero mark |
+
+The first two themes are already part of `main`. **AI Workspace is being developed on `feature/ai-theme` (draft PR #12)** and should not be described as deployed until merged.
+
+AI Workspace is a **scripted demonstration, not a live AI chatbot**. It offers four suggested questions: who Simon is, what he does, his career (with a LinkedIn link), and a playful explanation of the demo. Other recognised questions use keyword-matched, predefined answers. Responses offer **Ask another question** (back to the prompt area) and **Return to original website** (exits the theme). It makes no model/API calls, collects no chat data and requires no AI credentials.
+
+Theme selection is stored in browser local storage. Light/dark preference is preserved when switching out of an experimental theme. Design and interaction should remain usable with keyboard navigation, on mobile screens and with reduced-motion preferences.
 
 ## Project layout
 
@@ -27,7 +43,7 @@ The project favours a small dependency footprint and managed/serverless services
 .
 ├── public/                 # Static assets, including favicon and portrait
 ├── src/
-│   ├── layouts/
+│   ├── components/\n│   │   └── AiWorkspace.astro # Scripted conversational lab theme\n│   ├── layouts/
 │   │   └── Layout.astro    # Shared document structure and global styles
 │   └── pages/
 │       ├── index.astro     # Homepage
