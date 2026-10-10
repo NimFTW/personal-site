@@ -14,6 +14,10 @@ const socialLinks = [
       <a class="brand" href="/" aria-label="Simon Jackson home">SJ <span>Simon Jackson</span></a>
       <nav class="nav-actions" aria-label="Main navigation"><a class="nav-cta" href="/experience">Experience &amp; Skills</a><a class="nav-cta" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="nav-cta" href="mailto:simon@sjackson.co.uk">Email <span aria-hidden="true">↗</span></a></nav><details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="/experience">Experience &amp; Skills</a><a href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:simon@sjackson.co.uk">Email ↗</a></nav></details>
     </header>
+    <div class="retro-welcome wrap" aria-label="Retro welcome banner">
+      <div class="retro-marquee"><span>★ WELCOME TO SIMON'S WORLD WIDE WEB ★ EST. 1998 (IN SPIRIT) ★ YOU ARE SURFING THE INFORMATION SUPERHIGHWAY ★</span></div>
+      <div class="retro-extras"><span class="retro-construction" aria-label="Under construction, just for fun">🚧 UNDER CONSTRUCTION 🚧</span><span class="retro-counter">VISITOR COUNTER <strong>0001998</strong> <small>(just for fun)</small></span></div>
+    </div>
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
@@ -62,6 +66,18 @@ const socialLinks = [
   </div>
 </Layout>
 <style>
+  .retro-welcome{display:none}
+  :global(html[data-retro="on"]) .retro-welcome{display:block;padding:10px 0 4px}
+  .retro-marquee{overflow:hidden;white-space:nowrap;border:3px ridge #000080;background:#000080;color:#ffff00;font:700 16px 'Courier New',monospace;padding:12px}
+  .retro-marquee span{display:inline-block;animation:retro-scroll 18s linear infinite}
+  @keyframes retro-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+  .retro-extras{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}
+  .retro-construction{display:inline-block;background:#ffea00;color:#111;border:3px dashed #111;padding:8px 12px;font:700 13px 'Courier New',monospace;animation:retro-blink 1.5s step-end infinite}
+  @keyframes retro-blink{50%{background:#ff8c00}}
+  .retro-counter{font:700 12px 'Courier New',monospace;color:#000080}
+  .retro-counter strong{display:inline-block;background:#000;color:#00ff66;border:3px inset #aaa;padding:5px 8px;letter-spacing:.18em;font-size:17px}
+  .retro-counter small{font-size:10px}
+  @media(prefers-reduced-motion:reduce){.retro-marquee span,.retro-construction{animation:none}.retro-marquee span{white-space:normal}}
   .site-shell{overflow:hidden;position:relative;background:radial-gradient(ellipse 50% 32% at 88% 12%,rgba(59,130,246,.12),transparent 80%),var(--bg);min-height:100vh}
   .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
   .nav{display:flex;justify-content:space-between;align-items:center;padding-block:32px;gap:16px}
