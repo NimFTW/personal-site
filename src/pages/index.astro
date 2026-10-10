@@ -2,741 +2,92 @@
 import Layout from '../layouts/Layout.astro';
 
 const socialLinks = [
-  {
-    name: 'LinkedIn',
-    description: 'Professional connections & experience',
-    icon: '↗',
-    url: '#',
-    colour: 'blue',
-  },
-  {
-    name: 'Instagram',
-    description: 'Photography, moments & creativity',
-    icon: '◎',
-    url: '#',
-    colour: 'pink',
-  },
-  {
-    name: 'Twitch',
-    description: 'Streaming, gaming & community',
-    icon: '◈',
-    url: '#',
-    colour: 'purple',
-  },
-  {
-    name: 'eBay',
-    description: 'Find my listings & marketplace',
-    icon: '↗',
-    url: '#',
-    colour: 'green',
-  },
+  { name: 'LinkedIn', description: 'Experience, ideas & connections', url: 'https://www.linkedin.com/in/simonjacksontechnology/', symbol: 'in', active: true },
+  { name: 'Instagram', description: 'Moments & creativity', url: 'https://instagram.com/nimftw', symbol: '◎', active: true },
+  { name: 'Twitch', description: 'Gaming & community', url: 'https://www.twitch.tv/nimftw', symbol: '◈', active: true },
+  { name: 'eBay', description: 'Collectibles & marketplace listings', url: 'https://www.ebay.co.uk/usr/nimcollectibles', symbol: '↗', active: true },
 ];
 ---
-
-<Layout>
-  <div class="site-wrapper">
-    <div class="ambient-glow"></div>
-
-    <header class="navigation">
-      <a class="logo" href="/" aria-label="Home">
-        <span class="logo-symbol">✳</span>
-        <span>PERSONAL<span class="accent">.</span></span>
-      </a>
-
-      <a class="nav-link" href="#connect">
-        Let's connect <span>↗</span>
-      </a>
+<Layout title="Simon Jackson | Personal site" description="Simon Jackson's corner of the internet: technology, creativity, projects and connections.">
+  <div class="site-shell">
+    <header class="nav wrap">
+      <a class="wordmark" href="/" aria-label="Simon Jackson home"><span class="brand-mark">S<span>J</span></span><span>SIMON JACKSON<span class="accent">.</span></span></a>
+      <nav class="nav-actions" aria-label="Contact links"><a class="nav-cta" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="nav-cta" href="mailto:simon@sjackson.co.uk">Email <span aria-hidden="true">↗</span></a></nav>
     </header>
-
     <main>
-      <section class="hero">
-        <div class="status">
-          <span class="status-dot"></span>
-          PERSONAL SPACE ON THE INTERNET
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> A PROFESSIONAL SPACE ON THE INTERNET</p>
+          <h1 id="hero-title">Hi, I'm <span class="accent">Simon.</span></h1>
+          <p class="lead">Technology, creativity and a curiosity for what's next.</p>
+          <p class="intro">Welcome to my corner of the internet. I'm exploring AI, building things for the web, and sharing the projects and interests that keep me curious.</p>
+          <div class="actions">
+            <a class="button" href="#connect">Find me online <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#lab">Explore the lab <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-
-        <h1>
-          A little corner<br />
-          of the <span class="gradient-text">internet.</span>
-        </h1>
-
-        <p class="hero-description">
-          Welcome to my digital home. A place for projects,
-          creativity, technology, and everything in between.
-        </p>
-
-        <div class="hero-actions">
-          <a class="primary-button" href="#connect">
-            Explore my world <span>↗</span>
-          </a>
-
-          <a class="secondary-button" href="#projects">
-            View projects ↓
-          </a>
-        </div>
-
-        <div class="hero-decoration" aria-hidden="true">
-          <div class="orb orb-one"></div>
-          <div class="orb orb-two"></div>
+        <div class="hero-art" aria-label="Portrait of Simon Jackson">
+          <div class="portrait-frame"><div class="portrait-placeholder"><img src="/simon-portrait.webp" alt="Simon Jackson" width="400" height="400" loading="eager" decoding="async" onerror="this.style.display='none'" /><span aria-hidden="true">SJ</span></div></div>
+          <span class="art-caption">PROFESSIONAL / DIGITAL / CURIOUS</span>
         </div>
       </section>
-
-      <section class="connect-section" id="connect">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">FIND ME ONLINE</span>
-            <h2>Let's connect<span class="accent">.</span></h2>
-          </div>
-
-          <p>Different platforms. Same person.</p>
-        </div>
-
+      <section class="about wrap" id="about" aria-labelledby="about-title">
+        <p class="section-kicker">01 / ABOUT ME</p>
+        <h2 id="about-title">A little about me<span class="accent">.</span></h2>
+        <p>I’m a technology leader with a background in enterprise IT, digital transformation, software quality assurance and cloud technologies. As Head of Technology at Kintiga, I lead teams across IT, web and AI development, helping people and businesses make better use of technology.</p>
+        <p>My career has taken me from Apple in the UK to software quality assurance in California, and now to technology leadership in an international business. I’m always curious about what’s next and how to turn new ideas into practical solutions.</p>
+        <a class="text-link" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">More about my experience on LinkedIn ↗</a>
+      </section>
+      <section class="connect wrap" id="connect" aria-labelledby="connect-title">
+        <div class="section-head"><div><p class="section-kicker">02 / FIND ME ONLINE</p><h2 id="connect-title">Let's connect<span class="accent">.</span></h2></div><p>Different platforms. Same person.</p></div>
         <div class="social-grid">
-          {socialLinks.map((social) => (
-            <a
-              href={social.url}
-              class={`social-card ${social.colour}`}
-              aria-label={`${social.name} profile`}
-            >
-              <div class="card-top">
-                <span class="social-icon">{social.icon}</span>
-                <span class="arrow">↗</span>
-              </div>
-
-              <div class="card-bottom">
-                <h3>{social.name}</h3>
-                <p>{social.description}</p>
-              </div>
+          {socialLinks.map((social) => social.active ? (
+            <a class="social-card" href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit Simon Jackson on ${social.name} (opens in new tab)`}>
+              <span class="card-top"><span class="symbol">{social.symbol}</span><span aria-hidden="true">↗</span></span><span class="card-bottom"><strong>{social.name}</strong><small>{social.description}</small></span>
             </a>
+          ) : (
+            <div class="social-card inactive" aria-label={`${social.name} link coming soon`}>
+              <span class="card-top"><span class="symbol">{social.symbol}</span><span class="soon">LINK COMING SOON</span></span><span class="card-bottom"><strong>{social.name}</strong><small>{social.description}</small></span>
+            </div>
           ))}
         </div>
       </section>
-
-      <section class="projects-section" id="projects">
-        <span class="eyebrow">THE EXPERIMENTAL LAB</span>
-
-        <div class="project-panel">
-          <div class="project-content">
-            <span class="project-tag">CURRENTLY EXPLORING</span>
-
-            <h2>
-              Always building.<br />
-              Always learning.
-            </h2>
-
-            <p>
-              Exploring AI, web development, automation,
-              and the possibilities of modern technology.
-              This space will evolve as new projects take shape.
-            </p>
-
-            <span class="coming-soon">
-              <span class="status-dot"></span>
-              More coming soon
-            </span>
-          </div>
-
-          <div class="project-visual" aria-hidden="true">
-            <div class="visual-ring ring-one"></div>
-            <div class="visual-ring ring-two"></div>
-            <div class="visual-ring ring-three"></div>
-            <div class="visual-centre">✳</div>
-          </div>
-        </div>
+      <section class="lab wrap" id="lab" aria-labelledby="lab-title">
+        <p class="section-kicker">03 / THE EXPERIMENTAL LAB</p>
+        <div class="lab-panel"><div><p class="label">CURRENTLY EXPLORING</p><h2 id="lab-title">Always building.<br />Always learning<span class="accent">.</span></h2><p>AI-assisted development, automation and modern web technology. This is where ideas turn into experiments.</p><span class="lab-status"><span class="dot"></span> More coming soon</span></div><div class="lab-symbol" aria-hidden="true">✳</div></div>
       </section>
     </main>
-
-    <footer>
-      <span>
-        © {new Date().getFullYear()} · Made with curiosity.
-      </span>
-
-      <span>
-        Built with Astro <span class="accent">✳</span>
-      </span>
-    </footer>
+    <footer class="footer wrap"><span>© {new Date().getFullYear()} Simon Jackson</span><span>Built with curiosity & Astro <span class="accent">✳</span></span></footer>
   </div>
 </Layout>
-
-<style is:global>
-  :root {
-    color-scheme: dark;
-    font-family: Inter, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", sans-serif;
-    background: #09090f;
-    color: #f4f4f8;
-    font-synthesis: none;
-    -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    min-width: 320px;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button,
-  a {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  a:focus-visible {
-    outline: 2px solid #8c82ff;
-    outline-offset: 5px;
-  }
-
-  ::selection {
-    background: #7765e8;
-    color: white;
-  }
-
-  .site-wrapper {
-    position: relative;
-    overflow: hidden;
-    min-height: 100vh;
-  }
-
-  .ambient-glow {
-    position: absolute;
-    top: -400px;
-    right: -350px;
-    width: 1000px;
-    height: 1000px;
-    background: radial-gradient(
-      circle,
-      rgba(88, 63, 190, 0.16),
-      transparent 65%
-    );
-    pointer-events: none;
-  }
-
-  .accent {
-    color: #8b7cf8;
-  }
-
-  /* Navigation */
-
-  .navigation {
-    position: relative;
-    z-index: 10;
-    max-width: 1200px;
-    margin: auto;
-    padding: 36px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .logo {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .logo-symbol {
-    font-size: 30px;
-    color: #9587ff;
-  }
-
-  .nav-link {
-    font-size: 13px;
-    color: #b5b3c7;
-    transition: color 0.2s ease;
-  }
-
-  .nav-link:hover {
-    color: white;
-  }
-
-  .nav-link span {
-    margin-left: 8px;
-  }
-
-  /* Hero */
-
-  .hero {
-    position: relative;
-    max-width: 1200px;
-    margin: auto;
-    padding: 140px 40px 170px;
-  }
-
-  .status,
-  .eyebrow {
-    color: #a69bff;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 15px;
-    border: 1px solid #29263f;
-    background: rgba(108, 88, 200, 0.07);
-    border-radius: 30px;
-    margin-bottom: 34px;
-  }
-
-  .status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #9b8aff;
-    box-shadow: 0 0 12px #9b8aff;
-  }
-
-  .hero h1 {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(56px, 8vw, 112px);
-    line-height: 1.02;
-    letter-spacing: -6px;
-    font-weight: 800;
-    margin: 0 0 30px;
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      100deg,
-      #8d8aff,
-      #b57eff,
-      #6ac9ff
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-description {
-    position: relative;
-    z-index: 2;
-    color: #9695aa;
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 540px;
-    margin-bottom: 38px;
-  }
-
-  .hero-actions {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    flex-wrap: wrap;
-  }
-
-  .primary-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 22px;
-    padding: 17px 24px;
-    background: #8c7cf5;
-    color: #09090f;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 700;
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-
-  .primary-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(140, 124, 245, 0.3);
-  }
-
-  .secondary-button {
-    font-size: 14px;
-    color: #b5b3c7;
-    transition: color 0.2s;
-  }
-
-  .secondary-button:hover {
-    color: white;
-  }
-
-  /* Animated hero decoration */
-
-  .hero-decoration {
-    position: absolute;
-    right: 70px;
-    top: 170px;
-    width: 360px;
-    height: 360px;
-    pointer-events: none;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(2px);
-    animation: float 7s ease-in-out infinite;
-  }
-
-  .orb-one {
-    width: 240px;
-    height: 240px;
-    right: 20px;
-    top: 30px;
-    background: radial-gradient(
-      circle at 30% 30%,
-      rgba(141, 112, 255, 0.25),
-      rgba(62, 40, 130, 0.04) 70%
-    );
-    border: 1px solid rgba(157, 133, 255, 0.13);
-    box-shadow: 0 0 100px rgba(105, 78, 240, 0.12);
-  }
-
-  .orb-two {
-    width: 120px;
-    height: 120px;
-    right: 180px;
-    top: 190px;
-    background: radial-gradient(
-      circle,
-      rgba(65, 170, 255, 0.18),
-      transparent 75%
-    );
-    animation-delay: -3s;
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-25px);
-    }
-  }
-
-  /* Social section */
-
-  .connect-section,
-  .projects-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 50px 40px 110px;
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 38px;
-  }
-
-  .section-heading h2 {
-    font-size: clamp(36px, 5vw, 52px);
-    letter-spacing: -2px;
-    margin: 15px 0 0;
-  }
-
-  .section-heading p {
-    color: #77768e;
-    font-size: 14px;
-  }
-
-  .social-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .social-card {
-    position: relative;
-    min-height: 220px;
-    padding: 25px;
-    background: #111119;
-    border: 1px solid #252431;
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease,
-      background 0.3s ease;
-  }
-
-  .social-card:hover {
-    transform: translateY(-7px);
-    background: #171622;
-    border-color: #514a78;
-  }
-
-  .card-top {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-  }
-
-  .social-icon {
-    font-size: 32px;
-    font-weight: 700;
-  }
-
-  .blue .social-icon {
-    color: #67a8ff;
-  }
-
-  .pink .social-icon {
-    color: #f28ac5;
-  }
-
-  .purple .social-icon {
-    color: #b08aff;
-  }
-
-  .green .social-icon {
-    color: #88d5ad;
-  }
-
-  .arrow {
-    color: #77768e;
-    transition: transform 0.3s ease;
-  }
-
-  .social-card:hover .arrow {
-    transform: translate(3px, -3px);
-  }
-
-  .card-bottom h3 {
-    font-size: 20px;
-    margin: 0 0 8px;
-    letter-spacing: -0.5px;
-  }
-
-  .card-bottom p {
-    font-size: 12px;
-    color: #85849b;
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  /* Projects */
-
-  .projects-section {
-    padding-top: 30px;
-  }
-
-  .project-panel {
-    position: relative;
-    margin-top: 25px;
-    padding: 65px;
-    min-height: 380px;
-    background: linear-gradient(
-      125deg,
-      #171525,
-      #101019 70%
-    );
-    border: 1px solid #302b45;
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-
-  .project-content {
-    position: relative;
-    z-index: 2;
-    max-width: 540px;
-  }
-
-  .project-tag {
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: 700;
-    color: #a69bff;
-  }
-
-  .project-content h2 {
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.15;
-    letter-spacing: -2px;
-    margin: 22px 0;
-  }
-
-  .project-content p {
-    font-size: 15px;
-    color: #9695aa;
-    line-height: 1.8;
-    margin-bottom: 30px;
-  }
-
-  .coming-soon {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: #b7b1db;
-  }
-
-  .project-visual {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    right: 70px;
-    top: 20px;
-    display: grid;
-    place-items: center;
-  }
-
-  .visual-ring {
-    position: absolute;
-    border: 1px solid rgba(154, 134, 255, 0.2);
-    border-radius: 50%;
-  }
-
-  .ring-one {
-    width: 320px;
-    height: 320px;
-  }
-
-  .ring-two {
-    width: 230px;
-    height: 230px;
-    border-style: dashed;
-    animation: rotate 50s linear infinite;
-  }
-
-  .ring-three {
-    width: 140px;
-    height: 140px;
-    box-shadow: 0 0 80px rgba(119, 85, 255, 0.12);
-  }
-
-  .visual-centre {
-    font-size: 70px;
-    color: #9b8aff;
-    text-shadow: 0 0 60px rgba(155, 138, 255, 0.5);
-  }
-
-  @keyframes rotate {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  /* Footer */
-
-  footer {
-    max-width: 1120px;
-    margin: auto;
-    padding: 35px 0;
-    border-top: 1px solid #24232e;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    color: #77768e;
-    font-size: 12px;
-  }
-
-  /* Responsive */
-
-  @media (max-width: 900px) {
-    .social-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero-decoration {
-      opacity: 0.35;
-      right: -100px;
-    }
-
-    .project-visual {
-      opacity: 0.25;
-      right: -100px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .navigation {
-      padding: 25px;
-    }
-
-    .hero {
-      padding: 100px 25px 110px;
-    }
-
-    .hero h1 {
-      letter-spacing: -3px;
-    }
-
-    .hero-description {
-      font-size: 16px;
-    }
-
-    .hero-decoration {
-      right: -200px;
-    }
-
-    .connect-section,
-    .projects-section {
-      padding-left: 25px;
-      padding-right: 25px;
-    }
-
-    .social-grid {
-      gap: 12px;
-    }
-
-    .social-card {
-      padding: 18px;
-      min-height: 190px;
-    }
-
-    .social-icon {
-      font-size: 26px;
-    }
-
-    .section-heading {
-      align-items: start;
-      flex-direction: column;
-    }
-
-    .project-panel {
-      padding: 35px 25px;
-    }
-
-    .project-visual {
-      right: -220px;
-    }
-
-    footer {
-      margin: 0 25px;
-      flex-direction: column;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+<style>
+  .site-shell{overflow:hidden;position:relative;background:radial-gradient(ellipse 50% 32% at 88% 12%,rgba(59,130,246,.12),transparent 80%),var(--bg);min-height:100vh}
+  .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding-block:32px;gap:16px}
+  .wordmark{display:inline-flex;align-items:center;gap:13px;font-family:var(--heading);font-weight:700;letter-spacing:-.04em;font-size:15px}
+  .brand-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--accent);border-radius:10px;color:var(--text);font-size:17px;letter-spacing:-.08em}
+  .brand-mark span{color:var(--accent)}
+  .nav-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nav-cta{font-size:14px;color:var(--muted)}.nav-cta:hover,.text-link:hover{color:var(--text)}
+  .nav-cta span{margin-left:8px;color:var(--accent)}
+  .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding-block:88px 110px}
+  .hero-copy{position:relative;z-index:1}.eyebrow,.section-kicker,.label{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
+  .eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:32px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1,h2,p{margin-top:0}h1,h2{font-family:var(--heading)}
+  h1{font-size:clamp(58px,7.3vw,96px);letter-spacing:-.04em;line-height:1.08;margin-bottom:28px;font-weight:700}
+  .name-line{color:var(--text)}.lead{font-size:clamp(20px,2.3vw,26px);font-weight:600;line-height:1.35;max-width:600px;letter-spacing:-.025em}
+  .intro{color:var(--muted);font-size:16px;line-height:1.8;max-width:540px;margin:20px 0 30px}
+  .actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.button{display:inline-flex;gap:25px;align-items:center;background:var(--accent);padding:16px 23px;border-radius:9px;color:#fff;font-weight:700;font-size:14px;transition:background .2s,transform .2s}
+  .button:hover{background:var(--accent-light);color:var(--bg);transform:translateY(-2px)}.text-link{color:var(--muted);font-size:14px}.text-link span{margin-left:8px;color:var(--accent)}
+  .hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-width:0}
+  .portrait-frame{width:min(100%,345px);aspect-ratio:1;border-radius:50%;padding:12px;border:1px solid rgba(96,165,250,.42);box-shadow:0 0 0 20px rgba(59,130,246,.025),0 0 100px rgba(59,130,246,.12)}
+  .portrait-placeholder{position:relative;overflow:hidden;width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,var(--surface),#223b62);color:var(--text);font:700 clamp(80px,11vw,125px)/1 var(--heading);letter-spacing:-.09em}
+  .portrait-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.art-caption{font-size:10px;letter-spacing:.24em;color:var(--muted);text-align:center}
+  .about{padding-block:55px 85px;max-width:1160px}.about h2{font-size:clamp(36px,4vw,52px);letter-spacing:-.035em;margin:14px 0 24px}.about p:not(.section-kicker){max-width:760px;color:var(--muted);font-size:17px;line-height:1.8}.about .text-link{display:inline-block;margin-top:12px;color:var(--accent-light)}
+  .connect,.lab{padding-block:55px 100px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-head h2,.lab h2{font-size:clamp(36px,4vw,52px);letter-spacing:-.035em;margin:14px 0 0}.section-head>p{font-size:14px;color:var(--muted)}
+  .social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.social-card{min-height:215px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:15px;transition:transform .2s,border-color .2s}.social-card[href]:hover{transform:translateY(-4px);border-color:var(--accent)}.social-card.inactive{opacity:.68}.card-top{display:flex;align-items:start;justify-content:space-between;color:var(--accent-light)}.symbol{font:700 28px var(--heading)}.soon{font-size:9px;letter-spacing:.06em;color:var(--muted);text-align:right}.card-bottom{display:grid;gap:7px}.card-bottom strong{font:600 21px var(--heading)}.card-bottom small{color:var(--muted);font-size:13px;line-height:1.5}
+  .lab-panel{margin-top:25px;padding:clamp(28px,5vw,64px);background:linear-gradient(120deg,var(--surface),#182741);border:1px solid var(--border);border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:30px}.lab-panel>div:first-child{max-width:570px}.label{color:var(--accent-light)}.lab h2{line-height:1.13;margin:20px 0}.lab-panel p:not(.label){color:var(--muted);line-height:1.75}.lab-status{display:inline-flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin-top:15px}.lab-symbol{font-size:clamp(110px,16vw,220px);color:rgba(96,165,250,.28);line-height:1}
+  .footer{border-top:1px solid var(--border);padding-block:30px 45px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  @media(max-width:800px){.hero{grid-template-columns:1fr;gap:55px;padding-block:65px 80px;min-height:auto}.hero-art{grid-row:1}.portrait-frame{max-width:245px}.hero-copy{text-align:left}.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-symbol{display:none}}
+  @media(max-width:480px){.wrap{width:min(100% - 36px,1160px)}.nav{padding-block:22px}.nav-cta{font-size:12px}.hero{padding-top:35px;gap:40px}.portrait-frame{max-width:195px}h1{font-size:clamp(53px,14vw,70px)}.section-head{display:block}.social-grid{grid-template-columns:1fr}.social-card{min-height:155px}.connect,.lab{padding-block:45px 70px}}
+  @media(prefers-reduced-motion:reduce){.button,.social-card{transition:none}}
 </style>
