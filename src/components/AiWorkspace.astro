@@ -15,7 +15,7 @@
       <div class="ai-suggestions" aria-label="Suggested questions">
         <button type="button" data-ai-prompt="about">Who is Simon? <span>↗</span></button>
         <button type="button" data-ai-prompt="experience">What does Simon do? <span>↗</span></button>
-        <button type="button" data-ai-prompt="lab">Tell me about the lab <span>↗</span></button>
+        <button type="button" data-ai-prompt="history">Tell me about Simon’s job history <span>↗</span></button>
         <button type="button" data-ai-prompt="fun">Is this actually AI? <span>↗</span></button>
       </div>
       <div class="ai-conversation" id="ai-conversation" role="log" aria-live="polite" aria-label="Conversation"></div>
@@ -36,6 +36,7 @@
     const answers = {
       about: {message: "Simon Jackson is a technology leader interested in AI, software development and creative experiments. This personal site is where he shares his professional background and explores what's next.",link:'/',label:'Explore the homepage'},
       experience: {message: "Simon has a background in enterprise IT, digital transformation, software quality assurance and cloud technologies. He leads teams across IT, web and AI development at Kintiga.",link:'/experience',label:'View experience & skills'},
+      history: {message: "For a fuller picture of Simon's career journey and professional roles, visit his Experience & Skills page. It covers his work history and the expertise he has developed along the way.",link:'/experience',label:'Explore job history & experience'},
       lab: {message: "The Experimental Lab explores AI-assisted development, automation and modern web technologies. It currently features nostalgic Retro 1998 and Internet Explorer themes alongside this AI-inspired workspace.",link:'/#lab',label:'Visit the Experimental Lab'},
       connect: {message: "You can connect with Simon on LinkedIn, Instagram, Twitch and eBay. The homepage has links to all his profiles.",link:'/#connect',label:'See social links'},
       fun: {message: "Beep boop. I've analysed 1,998 vintage websites, survived the dial-up modem and concluded that Simon has excellent taste in unnecessarily nostalgic interfaces. 🤖 For the record, I'm a scripted demo, not a real AI. My greatest skill is pretending to think very quickly.",link:'/#lab',label:'Explore the other themes'}
@@ -43,6 +44,7 @@
     function classify(value) {
       const q = value.toLowerCase();
       if (/real ai|actually ai|robot|beep|joke|funny|human|sentient/.test(q)) return 'fun';
+      if (/history|previous roles|past jobs|career journey|where.*worked/.test(q)) return 'history';
       if (/experience|skill|career|work|job|kintiga|professional/.test(q)) return 'experience';
       if (/lab|experiment|retro|theme|website|astro|build|ai/.test(q)) return 'lab';
       if (/connect|contact|linkedin|instagram|twitch|ebay|email|social/.test(q)) return 'connect';
@@ -75,7 +77,7 @@
     }
     document.querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.aiPrompt;
-      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
+      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',history:'Tell me about Simon’s job history',connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
       ask(prompts[key],key);
     }));
     form.addEventListener('submit', event => {
