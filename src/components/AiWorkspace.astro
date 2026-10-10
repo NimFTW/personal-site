@@ -1,6 +1,6 @@
 <section class="ai-workspace" aria-label="AI-inspired website explorer">
   <aside class="ai-sidebar">
-    <a class="ai-brand" href="/">✳ <span>Simon's AI Lab</span></a>
+    <div class="ai-brand">✳ <span>Simon's AI Lab</span></div><button type="button" class="ai-back" data-ai-exit>← Back to website</button>
     <p class="ai-side-label">EXPLORE</p>
     <button type="button" data-ai-prompt="about">✦ About Simon</button>
     <button type="button" data-ai-prompt="experience">▦ Experience &amp; skills</button>
@@ -9,14 +9,14 @@
     <div class="ai-side-foot"><span class="ai-live-dot"></span> Interactive demo · No AI API</div>
   </aside>
   <div class="ai-main">
-    <header class="ai-header"><span>✳ AI Workspace <small>v1 · Interactive prototype</small></span><a href="/">Visit original website ↗</a></header>
+    <header class="ai-header"><span>✳ AI Workspace <small>v1 · Interactive prototype</small></span><button type="button" class="ai-header-exit" data-ai-exit>← Return to original website</button></header>
     <div class="ai-content">
       <div class="ai-intro"><div class="ai-orb" aria-hidden="true">✳</div><p class="ai-eyebrow">WELCOME TO THE FUTURE SIDE OF THE LAB</p><h1>What would you like to explore?</h1><p>Discover Simon's experience, interests and experiments through a conversational interface.</p></div>
       <div class="ai-suggestions" aria-label="Suggested questions">
         <button type="button" data-ai-prompt="about">Who is Simon? <span>↗</span></button>
         <button type="button" data-ai-prompt="experience">What does Simon do? <span>↗</span></button>
         <button type="button" data-ai-prompt="lab">Tell me about the lab <span>↗</span></button>
-        <button type="button" data-ai-prompt="connect">Where can I connect? <span>↗</span></button>
+        <button type="button" data-ai-prompt="fun">Is this actually AI? <span>↗</span></button>
       </div>
       <div class="ai-conversation" id="ai-conversation" role="log" aria-live="polite" aria-label="Conversation"></div>
     </div>
@@ -37,10 +37,12 @@
       about: {message: "Simon Jackson is a technology leader interested in AI, software development and creative experiments. This personal site is where he shares his professional background and explores what's next.",link:'/',label:'Explore the homepage'},
       experience: {message: "Simon has a background in enterprise IT, digital transformation, software quality assurance and cloud technologies. He leads teams across IT, web and AI development at Kintiga.",link:'/experience',label:'View experience & skills'},
       lab: {message: "The Experimental Lab explores AI-assisted development, automation and modern web technologies. It currently features nostalgic Retro 1998 and Internet Explorer themes alongside this AI-inspired workspace.",link:'/#lab',label:'Visit the Experimental Lab'},
-      connect: {message: "You can connect with Simon on LinkedIn, Instagram, Twitch and eBay. The homepage has links to all his profiles.",link:'/#connect',label:'See social links'}
+      connect: {message: "You can connect with Simon on LinkedIn, Instagram, Twitch and eBay. The homepage has links to all his profiles.",link:'/#connect',label:'See social links'},
+      fun: {message: "Beep boop. I've analysed 1,998 vintage websites, survived the dial-up modem and concluded that Simon has excellent taste in unnecessarily nostalgic interfaces. 🤖 For the record, I'm a scripted demo, not a real AI. My greatest skill is pretending to think very quickly.",link:'/#lab',label:'Explore the other themes'}
     };
     function classify(value) {
       const q = value.toLowerCase();
+      if (/real ai|actually ai|robot|beep|joke|funny|human|sentient/.test(q)) return 'fun';
       if (/experience|skill|career|work|job|kintiga|professional/.test(q)) return 'experience';
       if (/lab|experiment|retro|theme|website|astro|build|ai/.test(q)) return 'lab';
       if (/connect|contact|linkedin|instagram|twitch|ebay|email|social/.test(q)) return 'connect';
@@ -73,7 +75,7 @@
     }
     document.querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.aiPrompt;
-      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',connect:'How can I connect with Simon?'};
+      const prompts = {about:'Who is Simon?',experience:'What does Simon do?',lab:'Tell me about the Experimental Lab',connect:'How can I connect with Simon?',fun:'Is this actually AI?'};
       ask(prompts[key],key);
     }));
     form.addEventListener('submit', event => {
@@ -88,6 +90,8 @@
   .ai-sidebar{background:#171d27;border-right:1px solid #2b3442;padding:28px 18px;display:flex;flex-direction:column;gap:8px}
   .ai-brand{display:flex;align-items:center;gap:12px;color:#eaf9f3!important;font-size:17px;font-weight:700;text-decoration:none!important;margin:4px 8px 36px}
   .ai-brand:first-letter{color:#61e0bb}
+  .ai-sidebar .ai-back{background:#283c39;border:1px solid #4b7669;color:#b6f2dc;margin:0 4px 24px;text-align:center;font-weight:700}
+  .ai-sidebar .ai-back:hover{background:#35554c}
   .ai-side-label{font-size:10px;letter-spacing:.18em;color:#94a3b8;margin:0 10px 10px}
   .ai-sidebar button{background:transparent;border:0;color:#cbd5e1;padding:14px 12px;text-align:left;font:500 13px 'Inter',sans-serif;border-radius:10px;cursor:pointer}
   .ai-sidebar button:hover,.ai-sidebar button:focus-visible{background:#273344;color:white}
@@ -96,7 +100,8 @@
   .ai-main{min-width:0;min-height:100vh;display:flex;flex-direction:column}
   .ai-header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #27303c;padding:22px 32px;font-size:14px;font-weight:700}
   .ai-header small{font-size:11px;color:#8e9eaf;font-weight:400;margin-left:8px}
-  .ai-header a{font-size:12px;color:#a8e9d3!important;font-weight:500;text-decoration:none!important}
+  .ai-header-exit{font:600 12px 'Inter',sans-serif;background:#263b36;border:1px solid #507e70;border-radius:999px;color:#a8e9d3;padding:10px 15px;cursor:pointer;white-space:normal;text-align:center}
+  .ai-header-exit:hover{background:#355b50}
   .ai-content{width:min(820px,calc(100% - 48px));margin:0 auto;flex:1;padding:60px 0 24px}
   .ai-intro{text-align:center;margin-bottom:36px}
   .ai-orb{display:grid;place-items:center;width:70px;height:70px;border-radius:23px;margin:0 auto 26px;background:radial-gradient(circle at 30% 20%,#8aedd1,#2d847c 60%,#255e76);box-shadow:0 0 65px #4fbaa450;font-size:36px;color:#102b2a}
