@@ -33,7 +33,7 @@ import AiWorkspace from '../components/AiWorkspace.astro';
         <details><summary>Edit</summary><div class="ie-dropdown"><button type="button" data-ie-action="copy">Copy page address</button></div></details>
         <details><summary>View</summary><div class="ie-dropdown"><button type="button" data-ie-action="reload">Refresh</button><button type="button" data-ie-action="top">Go to top</button><button type="button" data-ie-action="bottom">Go to bottom</button></div></details>
         <details><summary>Favorites</summary><div class="ie-dropdown"><a href="/">Home</a><a href="/experience">Experience &amp; Skills</a><a href="/#lab">Experimental Lab</a></div></details>
-        <details><summary>Tools</summary><div class="ie-dropdown"><button type="button" data-ie-action="retro">Switch to Retro 1998</button><button type="button" data-ie-action="exit">Return to modern</button></div></details>
+        <details><summary>Tools</summary><div class="ie-dropdown"><button type="button" data-ie-action="retro">Switch to Retro 1998</button><button type="button" data-ie-action="ai">Switch to AI workspace</button><button type="button" data-ie-action="exit">Return to modern</button></div></details>
         <details><summary>Help</summary><div class="ie-dropdown"><button type="button" data-ie-action="about">About this browser</button></div></details>
       </nav>
       <nav class="ie-toolbar" aria-label="Browser toolbar">
@@ -117,6 +117,7 @@ import AiWorkspace from '../components/AiWorkspace.astro';
           const action = control.dataset.ieAction;
           if (action === 'exit') setMode('modern');
           if (action === 'retro') setMode('retro');
+          if (action === 'ai') setMode('ai');
           if (action === 'top') window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
           if (action === 'bottom') window.scrollTo({top:document.documentElement.scrollHeight,behavior:reducedMotion.matches?'instant':'smooth'});
           if (action === 'back') history.back();
