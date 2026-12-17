@@ -1,0 +1,54 @@
+---
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/experience', label: 'Experience & Skills' },
+  { href: 'https://www.linkedin.com/in/simonjacksontechnology/', label: 'LinkedIn', external: true },
+  { href: '/contact', label: 'Contact' },
+];
+---
+<header class="nav">
+  <a class="brand" href="/" aria-label="Simon Jackson home">SJ <span>Simon Jackson</span></a>
+  {['Main', 'Mobile'].map(mode => {
+    const mobile = mode === 'Mobile';
+    const menu = (
+      <nav class:list={{ 'nav-actions': !mobile }} aria-label={mode + ' navigation'}>
+        {links.map(({ href, label, external }) => (
+          <a href={href} class:list={{ 'nav-cta': !mobile }}
+            aria-current={current === href ? 'page' : undefined}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}>
+            {label}{external && <span aria-hidden="true"> ↗</span>}
+          </a>
+        ))}
+      </nav>
+    );
+    return mobile ? (
+      <details class="mobile-menu">
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        {menu}
+      </details>
+    ) : menu;
+  })}
+</header>
+<style>
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:32px}
+  .nav-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav-cta{font-size:14px;color:var(--muted)}
+  .nav-cta:hover,.nav-cta[aria-current]{color:var(--text)}
+  .nav-cta span{margin-left:8px;color:var(--accent)}
+  .mobile-menu{display:none}
+  .brand{font-weight:700;color:var(--accent-light)}
+  .brand span{color:var(--text);margin-left:12px}
+  @media(max-width:700px){
+    .nav{position:relative;z-index:10;padding-block:22px}
+    .nav-actions{display:none}
+    .mobile-menu{display:block;position:relative}
+    .mobile-menu summary{list-style:none;cursor:pointer;padding:11px 13px;border:1px solid var(--border);border-radius:9px;font-size:14px;color:var(--text);font-weight:600}
+    .mobile-menu summary::-webkit-details-marker{display:none}
+    .mobile-menu summary span{color:var(--accent-light);margin-left:8px}
+    .mobile-menu nav{position:absolute;right:0;top:calc(100% + 8px);min-width:215px;display:flex;flex-direction:column;gap:0;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+    .mobile-menu nav a{padding:11px 12px;color:var(--text);font-size:14px;border-radius:6px}
+    .mobile-menu nav a:hover,.mobile-menu nav a:focus-visible,.mobile-menu nav a[aria-current]{background:rgba(59,130,246,.12);color:var(--accent-light)}
+  }
+</style>

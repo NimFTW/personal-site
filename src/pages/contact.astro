@@ -1,20 +1,18 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Contact | Simon Jackson" description="Get in touch with Simon Jackson.">
   <div class="shell">
-    <header class="wrap nav">
-      <a class="brand" href="/">SJ <span>Simon Jackson</span></a>
-      <nav aria-label="Main navigation"><a href="/">Home</a><a href="/experience">Experience &amp; Skills</a><a href="/contact" aria-current="page">Contact</a></nav>
-    </header>
+    <div class="wrap"><SiteHeader /></div>
     <main class="wrap contact">
       <p class="kicker">LET'S START A CONVERSATION</p>
       <h1>Get in touch<span>.</span></h1>
       <p class="intro">Whether you have a question, an idea for a collaboration, or simply want to hear more, I'd love to hear from you.</p>
       <section class="panel" aria-labelledby="form-title">
         <h2 id="form-title">Send me a message</h2>
-        <p id="preview-note" class="notice" role="status">Sending is currently unavailable.</p>
-        <form aria-describedby="preview-note" method="post" action="/api/contact">
+        <p id="form-status" class="notice" role="status">Sending is currently unavailable.</p>
+        <form aria-describedby="form-status" method="post" action="/api/contact">
           <fieldset>
             <label for="name">Your name</label>
             <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100" />
@@ -37,7 +35,7 @@ import Layout from '../layouts/Layout.astro';
     (() => {
       const form = document.querySelector('form[action="/api/contact"]');
       const button = form.querySelector('button');
-      const note = document.getElementById('preview-note');
+      const note = document.getElementById('form-status');
       let ready = false;
       let busy = false;
       function update() {
@@ -48,7 +46,8 @@ import Layout from '../layouts/Layout.astro';
       fetch(form.action).then(async response => {
         if (response.ok && (await response.json()).ok === true) {
           ready = true;
-          note.textContent = 'Preview — submitting this form sends a real email.';
+          note.hidden = !location.hostname.startsWith('feature-contact-form-');
+          note.textContent = note.hidden ? '' : 'Preview — submitting this form sends a real email.';
           update();
         }
       }).catch(() => {});
@@ -59,6 +58,7 @@ import Layout from '../layouts/Layout.astro';
         if (!ready || busy || !token) return;
         busy = true;
         update();
+        note.hidden = false;
         note.textContent = 'Sending…';
         try {
           const response = await fetch(form.action, {
@@ -91,9 +91,7 @@ import Layout from '../layouts/Layout.astro';
 <style>
   .shell{min-height:100vh;background:radial-gradient(ellipse at 90% 0%,rgba(59,130,246,.12),transparent 45%),var(--bg)}
   .wrap{width:min(1160px,calc(100% - 36px));margin-inline:auto}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:28px}
-  .brand{font-weight:700;color:var(--accent-light)}.brand span{color:var(--text);margin-left:12px}
-  nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted)}nav a[aria-current]{color:var(--accent-light)}
+
   .contact{max-width:680px;padding-block:56px 80px}
   .kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
   h1{font:700 clamp(44px,8vw,76px)/1.1 var(--heading);letter-spacing:-.04em;margin:18px 0}h1 span{color:var(--accent-light)}
@@ -112,5 +110,5 @@ import Layout from '../layouts/Layout.astro';
   .turnstile-wrap{margin-block:20px 14px;min-height:65px}form>button{width:100%}
   .privacy{margin:16px 0 0}.alternative{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}.alternative a{color:var(--accent-light)}
   .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:24px 65px;color:var(--muted);font-size:12px}
-  @media(max-width:600px){.contact{padding-block:32px 56px}.nav{gap:14px}nav{gap:14px}}
+  @media(max-width:600px){.contact{padding-block:32px 56px}}
 </style>

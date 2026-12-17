@@ -24,7 +24,29 @@
           "period": 60
         }
       }
-    ]
+    ],
+    "vars": {
+      "CONTACT_HOSTS": "feature-contact-form-personal-site.simon-jackson01.workers.dev"
+    }
   },
-  "main": "./worker.js"
+  "main": "./worker.js",
+  "vars": {
+    "CONTACT_HOSTS": "personal-site.simon-jackson01.workers.dev,sjackson.co.uk,www.sjackson.co.uk"
+  },
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "simon@sjackson.co.uk"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "150018",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
 }

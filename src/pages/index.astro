@@ -1,4 +1,5 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
 import Layout from '../layouts/Layout.astro';
 
 const socialLinks = [
@@ -11,10 +12,7 @@ const socialLinks = [
 ---
 <Layout title="Simon Jackson | Technology Leader" description="Simon Jackson's corner of the internet: technology, creativity, projects and connections.">
   <div class="site-shell">
-    <header class="nav wrap">
-      <a class="brand" href="/" aria-label="Simon Jackson home">SJ <span>Simon Jackson</span></a>
-      <nav class="nav-actions" aria-label="Main navigation"><a class="nav-cta" href="/experience">Experience &amp; Skills</a><a class="nav-cta" href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="nav-cta" href="/contact">Contact</a></nav><details class="mobile-menu"><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="/experience">Experience &amp; Skills</a><a href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/contact">Contact</a></nav></details>
-    </header>
+    <div class="wrap"><SiteHeader /></div>
     <div class="retro-welcome wrap" aria-label="Retro welcome banner">
       <div class="retro-marquee"><span>★ WELCOME TO SIMON'S WORLD WIDE WEB ★ EST. 1998 (IN SPIRIT) ★ YOU ARE SURFING THE INFORMATION SUPERHIGHWAY ★</span></div>
       <div class="retro-extras"><span class="retro-construction" aria-label="Under construction, just for fun">🚧 UNDER CONSTRUCTION 🚧</span><span class="retro-counter">VISITOR COUNTER <strong>0001998</strong> <small>(just for fun)</small></span></div>
@@ -84,13 +82,9 @@ const socialLinks = [
   @media(prefers-reduced-motion:reduce){.retro-marquee span,.retro-construction{animation:none}.retro-marquee span{white-space:normal}}
   .site-shell{overflow:hidden;position:relative;background:radial-gradient(ellipse 50% 32% at 88% 12%,rgba(59,130,246,.12),transparent 80%),var(--bg);min-height:100vh}
   .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
-  .nav{display:flex;justify-content:space-between;align-items:center;padding-block:32px;gap:16px}
-  .brand{font-weight:700;color:var(--accent-light)}.brand span{color:var(--text);margin-left:12px}
-  
-  
-  .mobile-menu{display:none}
-  .nav-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.nav-cta{font-size:14px;color:var(--muted)}.nav-cta:hover,.text-link:hover{color:var(--text)}
-  .nav-cta span{margin-left:8px;color:var(--accent)}
+
+  .text-link:hover{color:var(--text)}
+
   .hero{min-height:650px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:50px;padding-block:88px 110px}
   .hero-copy{position:relative;z-index:1}.eyebrow,.section-kicker,.label{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
   .eyebrow{display:flex;align-items:center;gap:11px;margin-bottom:32px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
@@ -119,10 +113,10 @@ const socialLinks = [
   :global(html[data-retro="on"]) .retro-control{border-radius:0;border:2px dashed navy;background:#ffffd8}
   :global(html[data-retro="on"]) .retro-control button{border-radius:0;background:#0000cc}
   .footer{border-top:1px solid var(--border);padding-block:30px 45px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-  @media(max-width:650px){.nav{position:relative;z-index:10}.nav-actions{display:none}.mobile-menu{display:block;position:relative}.mobile-menu summary{list-style:none;cursor:pointer;padding:11px 13px;border:1px solid var(--border);border-radius:9px;font-size:14px;color:var(--text);font-weight:600}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{color:var(--accent-light);margin-left:8px}.mobile-menu nav{position:absolute;right:0;top:calc(100% + 8px);min-width:215px;display:flex;flex-direction:column;padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 15px 30px rgba(0,0,0,.35)}.mobile-menu nav a{padding:12px 14px;font-size:14px;border-radius:6px}.mobile-menu nav a:hover,.mobile-menu nav a:focus-visible{background:var(--bg);color:var(--accent-light)}}
+
   @media(max-width:800px){.hero{grid-template-columns:1fr;gap:55px;padding-block:65px 80px;min-height:auto}.hero-art{grid-row:1}.portrait-frame{max-width:245px}.hero-copy{text-align:left}.social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-symbol{display:none}}
   @media(max-width:650px){.about-links{align-items:flex-start;flex-direction:column;gap:12px}.social-grid{grid-template-columns:1fr;gap:12px}.social-card{min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:14px;padding:18px;border-radius:13px}.social-card .card-top{display:contents}.social-card .brand-icon{grid-column:1;grid-row:1}.social-card .card-top>span:last-child{grid-column:3;grid-row:1;justify-self:end;font-size:20px;color:var(--accent-light)}.social-card .card-bottom{grid-column:2;grid-row:1;gap:4px}.social-card .card-bottom strong{font-size:17px}.social-card .card-bottom small{font-size:12px;line-height:1.45}.social-card:focus-visible{outline-offset:3px}}
-  @media(max-width:480px){.wrap{width:min(100% - 36px,1160px)}.nav{padding-block:22px}.nav-cta{font-size:12px}.hero{padding-top:35px;gap:40px}.portrait-frame{max-width:195px}h1{font-size:clamp(53px,14vw,70px)}.section-head{display:block}.social-grid{grid-template-columns:1fr}.social-card{min-height:0}.connect,.lab{padding-block:45px 70px}}
+  @media(max-width:480px){.wrap{width:min(100% - 36px,1160px)}.hero{padding-top:35px;gap:40px}.portrait-frame{max-width:195px}h1{font-size:clamp(53px,14vw,70px)}.section-head{display:block}.social-grid{grid-template-columns:1fr}.social-card{min-height:0}.connect,.lab{padding-block:45px 70px}}
   :global(html[data-theme="light"]) .button:hover{color:#fff}
   :global(html[data-theme="light"]) .lab-symbol{color:rgba(37,99,235,.20)}
   @media(prefers-reduced-motion:reduce){.button,.social-card{transition:none}}

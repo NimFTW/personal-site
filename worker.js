@@ -1,4 +1,3 @@
-const host = 'feature-contact-form-personal-site.simon-jackson01.workers.dev';
 const maxBytes = 32768;
 
 function result(status) {
@@ -38,7 +37,9 @@ function validEmail(email) {
 async function contact(request, env, verify) {
   const url = new URL(request.url);
   if (url.pathname !== '/api/contact') return new Response(null, { status: 404 });
-  if (url.origin !== 'https://' + host || !env.TURNSTILE_SECRET_KEY?.trim()
+  const host = url.hostname;
+  if (url.origin !== 'https://' + host || !env.CONTACT_HOSTS?.split(',').includes(host)
+      || !env.TURNSTILE_SECRET_KEY?.trim()
       || typeof env.CONTACT_EMAIL?.send !== 'function'
       || typeof env.CONTACT_LIMIT?.limit !== 'function') return result(503);
   if (request.method === 'GET') return result(200);

@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handle } from '../worker.js';
 
+import { readFileSync } from 'node:fs';
+
+const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url)));
 const hostname = 'feature-contact-form-personal-site.simon-jackson01.workers.dev';
 const origin = 'https://' + hostname;
 const fields = { name: 'Visitor', email: 'visitor+test@example.org', message: 'Hello', token: 'test' };
@@ -10,6 +13,7 @@ const verified = { success: true, hostname, action: 'contact' };
 async function run(status, options = {}) {
   const sent = [];
   const env = {
+    ...config.previews.vars,
     TURNSTILE_SECRET_KEY: 'mock',
     CONTACT_LIMIT: { limit: async () => ({ success: true }) },
     CONTACT_EMAIL: { send: async mail => {
@@ -21,7 +25,7 @@ async function run(status, options = {}) {
   };
   const request = new Request((options.origin ?? origin) + '/api/contact', {
     method: options.method ?? 'POST',
-    headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
+    headers: { Origin: options.source ?? options.origin ?? origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.1' },
     body: options.method ? undefined : JSON.stringify({ ...fields, ...options.fields }),
   });
   const response = await handle(request, env, async (url, init) => {
@@ -44,8 +48,8 @@ test('fixed envelope and visitor reply address', async () => {
   assert.ok(mail.text.includes(fields.message));
 });
 test('readiness never sends', () => run(200, { method: 'GET' }));
-test('production disabled', () => run(503, { origin: 'https://sjackson.co.uk' }));
-for (const key of ['CONTACT_EMAIL', 'CONTACT_LIMIT', 'TURNSTILE_SECRET_KEY']) {
+test('preview rejects production host', () => run(503, { origin: 'https://sjackson.co.uk' }));
+for (const key of ['CONTACT_HOSTS', 'CONTACT_EMAIL', 'CONTACT_LIMIT', 'TURNSTILE_SECRET_KEY']) {
   test('missing ' + key, () => run(503, { env: { [key]: undefined } }));
 }
 for (const check of [{ success: false }, { hostname: 'example.com' }, { action: 'login' }]) {
@@ -60,3 +64,16 @@ for (const fields of [{ name: ' ' }, { email: 'x@example.org\r\nBcc: y@example.o
 test('throttled', () => run(429, { env: { CONTACT_LIMIT: { limit: async () => ({ success: false }) } } }));
 test('verification unavailable', () => run(503, { http: 502 }));
 test('mail error stays private', () => run(503, { fail: true }));
+
+for (const host of ['personal-site.simon-jackson01.workers.dev', 'sjackson.co.uk', 'www.sjackson.co.uk']) {
+  const production = { origin: 'https://' + host, env: config.vars };
+  test('matching production token on ' + host, () =>
+    run(200, { ...production, check: { hostname: host } }));
+  test('reject preview token on ' + host, () => run(403, production));
+  test('reject cross-origin POST on ' + host, () =>
+    run(403, { ...production, source: origin, check: { hostname: host } }));
+}
+test('production rejects preview URL', () => run(503, { env: config.vars }));
+test('production without secret stays closed', () => run(503, {
+  origin: 'https://sjackson.co.uk', env: { ...config.vars, TURNSTILE_SECRET_KEY: undefined },
+}));
