@@ -31,7 +31,7 @@
   },
   "main": "./worker.js",
   "vars": {
-    "CONTACT_HOSTS": "personal-site.simon-jackson01.workers.dev,sjackson.co.uk,www.sjackson.co.uk"
+    "CONTACT_HOSTS": "personal-site.simon-jackson01.workers.dev,sjackson.co.uk,www.sjackson.co.uk,preview.sjackson.co.uk"
   },
   "send_email": [
     {

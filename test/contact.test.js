@@ -65,7 +65,7 @@ test('throttled', () => run(429, { env: { CONTACT_LIMIT: { limit: async () => ({
 test('verification unavailable', () => run(503, { http: 502 }));
 test('mail error stays private', () => run(503, { fail: true }));
 
-for (const host of ['personal-site.simon-jackson01.workers.dev', 'sjackson.co.uk', 'www.sjackson.co.uk']) {
+for (const host of ['personal-site.simon-jackson01.workers.dev', 'sjackson.co.uk', 'www.sjackson.co.uk', 'preview.sjackson.co.uk']) {
   const production = { origin: 'https://' + host, env: config.vars };
   test('matching production token on ' + host, () =>
     run(200, { ...production, check: { hostname: host } }));
@@ -73,7 +73,9 @@ for (const host of ['personal-site.simon-jackson01.workers.dev', 'sjackson.co.uk
   test('reject cross-origin POST on ' + host, () =>
     run(403, { ...production, source: origin, check: { hostname: host } }));
 }
-test('production rejects preview URL', () => run(503, { env: config.vars }));
+test('production rejects unlisted subdomains', () =>
+  run(503, { env: config.vars, origin: 'https://other.sjackson.co.uk' }));
+test('production rejects feature branch URL', () => run(503, { env: config.vars }));
 test('production without secret stays closed', () => run(503, {
   origin: 'https://sjackson.co.uk', env: { ...config.vars, TURNSTILE_SECRET_KEY: undefined },
 }));
