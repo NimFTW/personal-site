@@ -1,0 +1,114 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact | Simon Jackson" description="Get in touch with Simon Jackson.">
+  <div class="shell">
+    <div class="wrap"><SiteHeader /></div>
+    <main class="wrap contact">
+      <p class="kicker">LET'S START A CONVERSATION</p>
+      <h1>Get in touch<span>.</span></h1>
+      <p class="intro">Whether you have a question, an idea for a collaboration, or simply want to hear more, I'd love to hear from you.</p>
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Send me a message</h2>
+        <p id="form-status" class="notice" role="status">Sending is currently unavailable.</p>
+        <form aria-describedby="form-status" method="post" action="/api/contact">
+          <fieldset>
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100" />
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="6" placeholder="What would you like to talk about?" required maxlength="5000"></textarea>
+            
+          </fieldset>
+          <div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG0UccGJr4fSjlDI" data-theme="auto" data-size="flexible" data-action="contact" data-callback="contactVerified" data-expired-callback="contactExpired"></div></div>
+          <button type="submit" disabled>Send message <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="privacy">Your details will only be used to respond to your enquiry.</p>
+      </section>
+      <p class="alternative">Prefer to connect on <a href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+    </main>
+    <footer class="wrap footer"><span>© {new Date().getFullYear()} Simon Jackson</span><span>Built with curiosity &amp; Astro ✳</span></footer>
+  </div>
+  <script is:inline>
+    (() => {
+      const form = document.querySelector('form[action="/api/contact"]');
+      const button = form.querySelector('button');
+      const note = document.getElementById('form-status');
+      let ready = false;
+      let busy = false;
+      function update() {
+        button.disabled = busy || !ready || !new FormData(form).get('cf-turnstile-response');
+      }
+      window.contactVerified = () => setTimeout(update, 0);
+      window.contactExpired = () => { button.disabled = true; };
+      fetch(form.action).then(async response => {
+        if (response.ok && (await response.json()).ok === true) {
+          ready = true;
+          note.hidden = !location.hostname.startsWith('feature-contact-form-');
+          note.textContent = note.hidden ? '' : 'Preview — submitting this form sends a real email.';
+          update();
+        }
+      }).catch(() => {});
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const token = fields.get('cf-turnstile-response');
+        if (!ready || busy || !token) return;
+        busy = true;
+        update();
+        note.hidden = false;
+        note.textContent = 'Sending…';
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: fields.get('name'), email: fields.get('email'),
+              message: fields.get('message'), token }),
+          });
+          if (response.ok && (await response.json()).ok === true) {
+            form.reset();
+            note.textContent = 'Thank you. Your message was accepted for sending.';
+          } else if (response.status === 429) {
+            note.textContent = 'Too many attempts. Please wait a minute before trying again.';
+          } else if (response.status === 400) {
+            note.textContent = 'Please check your name, email address and message.';
+          } else {
+            note.textContent = 'Unable to confirm sending. Please try again later.';
+          }
+        } catch {
+          note.textContent = 'Unable to confirm sending. Please check your connection.';
+        } finally {
+          busy = false;
+          button.disabled = true;
+          window.turnstile?.reset();
+        }
+      });
+    })();
+  </script>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</Layout>
+<style>
+  .shell{min-height:100vh;background:radial-gradient(ellipse at 90% 0%,rgba(59,130,246,.12),transparent 45%),var(--bg)}
+  .wrap{width:min(1160px,calc(100% - 36px));margin-inline:auto}
+
+  .contact{max-width:680px;padding-block:56px 80px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
+  h1{font:700 clamp(44px,8vw,76px)/1.1 var(--heading);letter-spacing:-.04em;margin:18px 0}h1 span{color:var(--accent-light)}
+  .intro{color:var(--muted);line-height:1.75;margin-bottom:32px}
+  .panel{padding:clamp(20px,5vw,36px);background:var(--surface);border:1px solid var(--border);border-radius:16px}
+  h2{font:700 24px var(--heading);margin:0 0 16px}
+  .notice,.privacy{color:var(--muted);font-size:13px;line-height:1.6}
+  .notice{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:24px}
+  fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+  label{font-size:14px;font-weight:600;margin-top:8px}
+  input,textarea{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;opacity:1}
+  textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--muted)}
+  .verification{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:8px;margin-block:12px 4px;background:var(--bg)}
+  .verification>span{font-size:26px;color:var(--accent-light)}.verification small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+  button{padding:15px;border:0;border-radius:8px;background:var(--accent);color:white;font:700 14px var(--body);cursor:pointer}button:disabled{cursor:not-allowed;opacity:.7}
+  .turnstile-wrap{margin-block:20px 14px;min-height:65px}form>button{width:100%}
+  .privacy{margin:16px 0 0}.alternative{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}.alternative a{color:var(--accent-light)}
+  .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:24px 65px;color:var(--muted);font-size:12px}
+  @media(max-width:600px){.contact{padding-block:32px 56px}}
+</style>
