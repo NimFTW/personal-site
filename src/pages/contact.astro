@@ -22,9 +22,10 @@ import Layout from '../layouts/Layout.astro';
             <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
             <label for="message">Your message</label>
             <textarea id="message" name="message" rows="6" placeholder="What would you like to talk about?" required maxlength="5000"></textarea>
-            <div class="verification"><span aria-hidden="true">◇</span><div><strong>Security verification</strong><small>Cloudflare Turnstile · coming soon</small></div></div>
-            <button type="button" disabled>Send message <span aria-hidden="true">→</span></button>
+            
           </fieldset>
+          <div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG0UccGJr4fSjlDI" data-theme="auto" data-size="flexible" data-action="contact"></div></div>
+          <button type="button" disabled>Send message <span aria-hidden="true">→</span></button>
         </form>
         <p class="privacy">Your details will only be used to respond to your enquiry.</p>
       </section>
@@ -32,6 +33,7 @@ import Layout from '../layouts/Layout.astro';
     </main>
     <footer class="wrap footer"><span>© {new Date().getFullYear()} Simon Jackson</span><span>Built with curiosity &amp; Astro ✳</span></footer>
   </div>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </Layout>
 <style>
   .shell{min-height:100vh;background:radial-gradient(ellipse at 90% 0%,rgba(59,130,246,.12),transparent 45%),var(--bg)}
@@ -54,6 +56,7 @@ import Layout from '../layouts/Layout.astro';
   .verification{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:8px;margin-block:12px 4px;background:var(--bg)}
   .verification>span{font-size:26px;color:var(--accent-light)}.verification small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
   button{padding:15px;border:0;border-radius:8px;background:var(--accent);color:white;font:700 14px var(--body);cursor:not-allowed;opacity:.7}
+  .turnstile-wrap{margin-block:20px 14px;min-height:65px}form>button{width:100%}
   .privacy{margin:16px 0 0}.alternative{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}.alternative a{color:var(--accent-light)}
   .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:24px 65px;color:var(--muted);font-size:12px}
   @media(max-width:600px){.contact{padding-block:32px 56px}.nav{gap:14px}nav{gap:14px}}
