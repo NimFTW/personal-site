@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact | Simon Jackson" description="Get in touch with Simon Jackson.">
+  <div class="shell">
+    <header class="wrap nav">
+      <a class="brand" href="/">SJ <span>Simon Jackson</span></a>
+      <nav aria-label="Main navigation"><a href="/">Home</a><a href="/experience">Experience &amp; Skills</a><a href="/contact" aria-current="page">Contact</a></nav>
+    </header>
+    <main class="wrap contact">
+      <p class="kicker">LET'S START A CONVERSATION</p>
+      <h1>Get in touch<span>.</span></h1>
+      <p class="intro">Whether it's technology, leadership, AI, a potential collaboration or simply saying hello, I'd love to hear from you.</p>
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Send me a message</h2>
+        <p id="preview-note" class="notice">Design preview — message delivery is not enabled yet. Please do not enter personal information.</p>
+        <form aria-describedby="preview-note">
+          <fieldset disabled>
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100" />
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" rows="6" placeholder="What would you like to talk about?" required maxlength="5000"></textarea>
+            <div class="verification"><span aria-hidden="true">◇</span><div><strong>Security verification</strong><small>Cloudflare Turnstile · coming soon</small></div></div>
+            <button type="button" disabled>Send message <span aria-hidden="true">→</span></button>
+          </fieldset>
+        </form>
+        <p class="privacy">Your details will only be used to respond to your enquiry.</p>
+      </section>
+      <p class="alternative">Prefer to connect professionally? <a href="https://www.linkedin.com/in/simonjacksontechnology/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+    </main>
+    <footer class="wrap footer"><span>© {new Date().getFullYear()} Simon Jackson</span><span>Built with curiosity &amp; Astro ✳</span></footer>
+  </div>
+</Layout>
+<style>
+  .shell{min-height:100vh;background:radial-gradient(ellipse at 90% 0%,rgba(59,130,246,.12),transparent 45%),var(--bg)}
+  .wrap{width:min(1160px,calc(100% - 36px));margin-inline:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:28px}
+  .brand{font-weight:700;color:var(--accent-light)}.brand span{color:var(--text);margin-left:12px}
+  nav{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted)}nav a[aria-current]{color:var(--accent-light)}
+  .contact{max-width:680px;padding-block:56px 80px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent-light)}
+  h1{font:700 clamp(44px,8vw,76px)/1.1 var(--heading);letter-spacing:-.04em;margin:18px 0}h1 span{color:var(--accent-light)}
+  .intro{color:var(--muted);line-height:1.75;margin-bottom:32px}
+  .panel{padding:clamp(20px,5vw,36px);background:var(--surface);border:1px solid var(--border);border-radius:16px}
+  h2{font:700 24px var(--heading);margin:0 0 16px}
+  .notice,.privacy{color:var(--muted);font-size:13px;line-height:1.6}
+  .notice{border-left:3px solid var(--accent);padding-left:12px;margin-bottom:24px}
+  fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+  label{font-size:14px;font-weight:600;margin-top:8px}
+  input,textarea{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;opacity:1}
+  textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--muted)}
+  .verification{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:8px;margin-block:12px 4px;background:var(--bg)}
+  .verification>span{font-size:26px;color:var(--accent-light)}.verification small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+  button{padding:15px;border:0;border-radius:8px;background:var(--accent);color:white;font:700 14px var(--body);cursor:not-allowed;opacity:.7}
+  .privacy{margin:16px 0 0}.alternative{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}.alternative a{color:var(--accent-light)}
+  .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:24px 65px;color:var(--muted);font-size:12px}
+  @media(max-width:600px){.contact{padding-block:32px 56px}.nav{gap:14px}nav{gap:14px}}
+</style>
