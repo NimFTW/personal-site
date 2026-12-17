@@ -13,9 +13,9 @@ import Layout from '../layouts/Layout.astro';
       <p class="intro">Whether you have a question, an idea for a collaboration, or simply want to hear more, I'd love to hear from you.</p>
       <section class="panel" aria-labelledby="form-title">
         <h2 id="form-title">Send me a message</h2>
-        <p id="preview-note" class="notice">Design preview — message delivery is not enabled yet. Please do not enter personal information.</p>
-        <form aria-describedby="preview-note">
-          <fieldset disabled>
+        <p id="preview-note" class="notice">Testing preview — fields and security verification are available, but messages cannot be sent yet. Please use sample information.</p>
+        <form aria-describedby="preview-note" onsubmit="return false;">
+          <fieldset>
             <label for="name">Your name</label>
             <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100" />
             <label for="email">Email address</label>
