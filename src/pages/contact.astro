@@ -13,8 +13,8 @@ import Layout from '../layouts/Layout.astro';
       <p class="intro">Whether you have a question, an idea for a collaboration, or simply want to hear more, I'd love to hear from you.</p>
       <section class="panel" aria-labelledby="form-title">
         <h2 id="form-title">Send me a message</h2>
-        <p id="preview-note" class="notice">Testing preview — fields and security verification are available, but messages cannot be sent yet. Please use sample information.</p>
-        <form aria-describedby="preview-note" onsubmit="return false;">
+        <p id="preview-note" class="notice" role="status">Sending is currently unavailable.</p>
+        <form aria-describedby="preview-note" method="post" action="/api/contact">
           <fieldset>
             <label for="name">Your name</label>
             <input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="100" />
@@ -24,8 +24,8 @@ import Layout from '../layouts/Layout.astro';
             <textarea id="message" name="message" rows="6" placeholder="What would you like to talk about?" required maxlength="5000"></textarea>
             
           </fieldset>
-          <div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG0UccGJr4fSjlDI" data-theme="auto" data-size="flexible" data-action="contact"></div></div>
-          <button type="button" disabled>Send message <span aria-hidden="true">→</span></button>
+          <div class="turnstile-wrap"><div class="cf-turnstile" data-sitekey="0x4AAAAAAG0UccGJr4fSjlDI" data-theme="auto" data-size="flexible" data-action="contact" data-callback="contactVerified" data-expired-callback="contactExpired"></div></div>
+          <button type="submit" disabled>Send message <span aria-hidden="true">→</span></button>
         </form>
         <p class="privacy">Your details will only be used to respond to your enquiry.</p>
       </section>
@@ -33,6 +33,59 @@ import Layout from '../layouts/Layout.astro';
     </main>
     <footer class="wrap footer"><span>© {new Date().getFullYear()} Simon Jackson</span><span>Built with curiosity &amp; Astro ✳</span></footer>
   </div>
+  <script is:inline>
+    (() => {
+      const form = document.querySelector('form[action="/api/contact"]');
+      const button = form.querySelector('button');
+      const note = document.getElementById('preview-note');
+      let ready = false;
+      let busy = false;
+      function update() {
+        button.disabled = busy || !ready || !new FormData(form).get('cf-turnstile-response');
+      }
+      window.contactVerified = () => setTimeout(update, 0);
+      window.contactExpired = () => { button.disabled = true; };
+      fetch(form.action).then(async response => {
+        if (response.ok && (await response.json()).ok === true) {
+          ready = true;
+          note.textContent = 'Preview — submitting this form sends a real email.';
+          update();
+        }
+      }).catch(() => {});
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const token = fields.get('cf-turnstile-response');
+        if (!ready || busy || !token) return;
+        busy = true;
+        update();
+        note.textContent = 'Sending…';
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: fields.get('name'), email: fields.get('email'),
+              message: fields.get('message'), token }),
+          });
+          if (response.ok && (await response.json()).ok === true) {
+            form.reset();
+            note.textContent = 'Thank you. Your message was accepted for sending.';
+          } else if (response.status === 429) {
+            note.textContent = 'Too many attempts. Please wait a minute before trying again.';
+          } else if (response.status === 400) {
+            note.textContent = 'Please check your name, email address and message.';
+          } else {
+            note.textContent = 'Unable to confirm sending. Please try again later.';
+          }
+        } catch {
+          note.textContent = 'Unable to confirm sending. Please check your connection.';
+        } finally {
+          busy = false;
+          button.disabled = true;
+          window.turnstile?.reset();
+        }
+      });
+    })();
+  </script>
   <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </Layout>
 <style>
@@ -55,7 +108,7 @@ import Layout from '../layouts/Layout.astro';
   textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--muted)}
   .verification{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);border-radius:8px;margin-block:12px 4px;background:var(--bg)}
   .verification>span{font-size:26px;color:var(--accent-light)}.verification small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
-  button{padding:15px;border:0;border-radius:8px;background:var(--accent);color:white;font:700 14px var(--body);cursor:not-allowed;opacity:.7}
+  button{padding:15px;border:0;border-radius:8px;background:var(--accent);color:white;font:700 14px var(--body);cursor:pointer}button:disabled{cursor:not-allowed;opacity:.7}
   .turnstile-wrap{margin-block:20px 14px;min-height:65px}form>button{width:100%}
   .privacy{margin:16px 0 0}.alternative{text-align:center;color:var(--muted);font-size:14px;margin-top:26px}.alternative a{color:var(--accent-light)}
   .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:24px 65px;color:var(--muted);font-size:12px}
